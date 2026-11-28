@@ -11,10 +11,11 @@ Optional background: **how the build was sequenced**. This is not a rebuild guid
 
 ## Goal
 
-Ship a **closed reference architecture** for Online Boutique on one AKS cluster where:
+Ship a **closed DevSecOps reference** for Online Boutique on one AKS cluster where:
 
 - **Git** holds desired state; Argo CD reconciles ([ADR-0004](../adr/0004-argocd-gitops.md)).
 - ADO mirrors, scans, and signs images, then commits **digests**—it does not talk to the cluster API for deploy.
+- Kyverno **Enforce** blocks unsigned / non-ACR / `:latest` Boutique images at admission ([ADR-0003](../adr/0003-kyverno-admission.md)).
 - People promote digests `dev → stage → prod`; prod needs **ADO environment approval** plus manual Argo sync ([ADR-0008](../adr/0008-ado-prod-approval-gate.md)).
 - After proof, **teardown** stops Azure cost ([setup 13](setup/13-teardown.md)).
 

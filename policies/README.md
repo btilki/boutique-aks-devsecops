@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Kyverno admission policies and test fixtures, separated from GitOps install manifests.
+**Admission gate** for Boutique workloads: block non-ACR registries, `:latest`, and unsigned images (plus PSS baseline). Kyverno policies and test fixtures, separated from GitOps install manifests.
 
 ## Contents
 

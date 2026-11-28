@@ -4,12 +4,17 @@
 [![AKS](https://img.shields.io/badge/AKS-Azure-0078D4.svg)](https://learn.microsoft.com/azure/aks/)
 [![Azure DevOps](https://img.shields.io/badge/CI-Azure%20DevOps-0078D4.svg)](https://azure.microsoft.com/products/devops)
 [![Argo CD](https://img.shields.io/badge/GitOps-Argo%20CD-EF7B4D.svg)](https://argo-cd.readthedocs.io/)
+[![Kyverno](https://img.shields.io/badge/policy-Kyverno-3c356c.svg)](https://kyverno.io/)
+[![cosign](https://img.shields.io/badge/sign-cosign-1a1a1a.svg)](https://docs.sigstore.dev/cosign/system_config/installation/)
+[![Trivy](https://img.shields.io/badge/scan-Trivy-1904da.svg)](https://trivy.dev/)
 [![Maturity](https://img.shields.io/badge/maturity-reference%20(torn%20down)-blue.svg)](docs/architecture.md)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 ## What this is
 
-This repo is a platform engineering reference implementation for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on Azure AKS. It includes Terraform, Argo CD, Kustomize overlays, Kyverno policy, monitoring, and Azure DevOps pipelines.
+This repo is a **DevSecOps** reference implementation for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on Azure AKS: signed digests, admission policy, and GitOps promotion on one cluster.
+
+It includes Terraform, Argo CD, Kustomize overlays, Kyverno, Key Vault CSI, monitoring, and Azure DevOps pipelines. Platform engineering is the delivery vehicle; **security controls on the path to the cluster** are the point of the reference.
 
 Images are pinned by **digest** (a fixed content hash), not by floating tags like `:latest`. ADO mirrors Boutique into ACR, scans, cosign-signs digests, and updates GitOps overlays. **Argo CD** applies what is in Git. Pipelines do not call `kubectl` or `argocd sync`.
 
@@ -19,9 +24,21 @@ This is a **closed reference architecture**: Setup Topics **00–13** ran end to
 
 ## Problem it solves
 
-If CI deploys with moving tags, or runs `kubectl` itself, you get two sources of truth: the pipeline and Git. It is hard to answer “what is running?” and hard to review a release.
+Unsigned images, `:latest`, and long-lived CI secrets make “what is running?” hard to trust. If CI also deploys with `kubectl`, you get two sources of truth: the pipeline and Git.
 
 This project keeps **one** source of truth: Git. CI mirrors, scans, and signs images, then commits digests. Kyverno enforces ACR allowlist, denies `:latest`, and verifies signatures on Boutique workloads. Argo CD syncs the cluster from Git. Prod promotion needs an ADO environment approval plus a manual Argo sync.
+
+## Security controls at a glance
+
+Lived Topics **00–13** path (verify in files; details: [security](docs/security.md)):
+
+| Control | What it does |
+|---------|----------------|
+| ADO **OIDC** | No long-lived Azure secrets in the pipeline ([Topic 04](docs/guides/setup/04-ado-oidc.md)) |
+| Mirror → **Trivy** → **cosign** | Scan CRITICAL, sign by digest ([Topic 09](docs/guides/setup/09-ci-pipeline.md) · [ADR-0005](docs/adr/0005-cosign-key-based-signing.md)) |
+| Kyverno **Enforce** (Boutique) | ACR allowlist, deny `:latest`, verify signatures, PSS baseline ([Topic 08](docs/guides/setup/08-admission-policies.md)) |
+| Key Vault + CSI | Secrets out of Git ([Topic 07](docs/guides/setup/07-secrets-csi.md)) |
+| Prod gate | ADO environment approval + manual Argo sync ([ADR-0008](docs/adr/0008-ado-prod-approval-gate.md)) |
 
 ## Architecture at a glance
 
@@ -46,13 +63,13 @@ More detail: [architecture](docs/architecture.md). Main supply-chain decision: [
 
 Screenshots from the reference run. The stack was deleted after that—these are history, not a live demo. More images: `assets/images/setup/`.
 
-**Argo CD** — apps Healthy (Falco stays opt-in):
-
-![Argo CD applications healthy](assets/images/setup/05-argocd-applications-healthy.png)
-
-**Azure DevOps** — supply-chain pipeline green (mirror → Trivy → cosign):
+**Supply chain** — ADO pipeline green (mirror → Trivy → cosign):
 
 ![ADO supply-chain pipeline success](assets/images/setup/09-ado-pipeline-supply-chain-success.png)
+
+**GitOps** — Argo CD apps Healthy (Falco stays opt-in):
+
+![Argo CD applications healthy](assets/images/setup/05-argocd-applications-healthy.png)
 
 **Storefront** — `https://dev-boutique.biroltilki.art` over HTTPS (when live):
 
@@ -63,8 +80,8 @@ Screenshots from the reference run. The stack was deleted after that—these are
 | Area | Tools used in this repo |
 |------|-------------------------|
 | Cloud | Azure `germanywestcentral` · Terraform ≥ 1.6 · AKS |
-| Delivery | Argo CD · Kustomize · Azure DevOps · ACR · Trivy · cosign |
-| Policy / secrets | Kyverno · Secrets Store CSI · Key Vault |
+| Delivery / GitOps | Argo CD · Kustomize · Azure DevOps · ACR |
+| DevSecOps / policy | Trivy · cosign · Kyverno · Secrets Store CSI · Key Vault |
 | Edge | NGINX Ingress · cert-manager · Let's Encrypt DNS-01 |
 | Monitoring | Prometheus · Loki · Grafana · Alertmanager |
 
@@ -74,7 +91,7 @@ Security notes: [security](docs/security.md). Day-2 ops and runbooks: [operation
 
 ![Boutique AKS DevSecOps — Repository Map and Navigation](assets/images/aks-devsecops-repository-map.jpg)
 
-Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno), `pipelines/` (ADO YAML).
+Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (ADO supply chain).
 
 ## Quick start
 
@@ -87,8 +104,8 @@ Promote and tear down: [Deployment](docs/guides/deployment.md).
 
 | Topic | Entry |
 |-------|--------|
+| Security (in the repo vs design intent) | [`docs/security.md`](docs/security.md) |
 | Architecture | [`docs/architecture.md`](docs/architecture.md) |
-| Security | [`docs/security.md`](docs/security.md) |
 | Operations | [`docs/operations.md`](docs/operations.md) |
 | Decisions | [`docs/adr/`](docs/adr/README.md) |
 | Guides | [`getting-started`](docs/guides/getting-started.md) · [`deployment`](docs/guides/deployment.md) |

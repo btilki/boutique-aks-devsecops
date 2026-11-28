@@ -2,11 +2,13 @@
 
 ## Context and goals
 
-This repo is a platform engineering reference for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) **v0.10.5** on Azure AKS.
+This repo is a **DevSecOps** reference for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) **v0.10.5** on Azure AKS: signed digests, admission policy, and GitOps on one cluster.
 
 Images are pinned by **digest** (`sha256:…`), not by floating tags like `:latest`. Azure DevOps mirrors Boutique into ACR, scans, cosign-signs digests, and updates GitOps overlays. **Argo CD** applies what is in Git. Pipelines do not call `kubectl` or `argocd sync`.
 
 Hard rule: **unsigned or floating tags should not reach the cluster.** Kyverno enforces that for Boutique workloads.
+
+Security boundaries (identity, supply chain, admission, secrets): [security](security.md).
 
 This is a **closed reference architecture**. Setup Topics **00–13** ran end to end; then paid Azure resources were destroyed. There is no live AKS, ACR, or Key Vault from that run. What you see here is the design in Git.
 

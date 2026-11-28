@@ -19,6 +19,8 @@ Related: [architecture](architecture.md) · [security](security.md) · [guides/d
 
 **Daily rhythm:** Merge Git → check Argo health → sync when allowed → confirm digests and ingress → use monitoring and runbooks if something breaks.
 
+Admission denials: [kyverno runbook](runbooks/kyverno.md). Pipeline OIDC failures: [ado-oidc runbook](runbooks/ado-oidc.md).
+
 ## Deploy and promote
 
 Short path only—detail in [guides/deployment.md](guides/deployment.md).

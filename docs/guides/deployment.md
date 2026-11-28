@@ -2,6 +2,8 @@
 
 How images reach **prod** in this repo: CI updates Git digests; Argo CD syncs the cluster. Pipelines do not call `kubectl` or `argocd sync`.
 
+Security gates on the path: Trivy + cosign before a digest lands in Git; Kyverno at admission; ADO environment approval before prod. Details: [security](../security.md).
+
 More detail: [architecture](../architecture.md) · [operations](../operations.md). Full rebuild: [setup topics 00–13](setup/README.md). Phase map: [implementation plan](implementation-plan.md).
 
 ## Paths to production

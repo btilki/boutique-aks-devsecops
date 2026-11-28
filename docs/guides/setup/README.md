@@ -46,6 +46,8 @@ Physical platform: one AKS cluster from `terraform/environments/dev/`.
 
 ## Topic sequence (00–13)
 
+Security-critical path (OIDC → secrets → admission → supply chain → promote): Topics **04, 07, 08, 09, 12**.
+
 | # | Topic | Guide | Status |
 |---|-------|-------|--------|
 | 00 | Prerequisites | [00-prerequisites.md](00-prerequisites.md) | ✅ |

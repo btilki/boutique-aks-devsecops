@@ -1,5 +1,7 @@
 # Security
 
+**DevSecOps controls for this closed AKS reference** — what you can verify in Git versus what is design intent only.
+
 How to read this page:
 
 - **In the repo** — you can open a file and verify it.
@@ -9,7 +11,7 @@ Related: [architecture](architecture.md). Decisions: [ADR-0005](adr/0005-cosign-
 
 ## Threat posture
 
-**Design intent:** A low-cost **closed reference** using production-oriented GitOps and security patterns in one Azure subscription. Not a multi-tenant SaaS. Not a regulated production estate. The cluster was deleted after Topics 00–13. Today the repo is proof and reusable config—not a live target.
+**Design intent:** A low-cost **closed DevSecOps reference** using production-oriented GitOps and security patterns in one Azure subscription. Not a multi-tenant SaaS. Not a regulated production estate. The cluster was deleted after Topics 00–13. Today the repo is proof and reusable config—not a live target.
 
 **In the repo:** Pipelines under `pipelines/` stay runnable only after you rebuild ACR and ADO OIDC (Topics 03–04). There is no live federation after teardown.
 

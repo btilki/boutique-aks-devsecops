@@ -1,5 +1,7 @@
 # Pipelines
 
+**Supply-chain CI** for the DevSecOps path: mirror → Trivy → cosign → digest pins in Git (Argo CD syncs the cluster).
+
 ## CI story
 
 | | |
