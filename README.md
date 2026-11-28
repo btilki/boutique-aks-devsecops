@@ -93,12 +93,17 @@ Security notes: [security](docs/security.md). Day-2 ops and runbooks: [operation
 
 Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (ADO supply chain).
 
-## Quick start
+## Where to start
 
-Short overview: [Getting started](docs/guides/getting-started.md).
-Step-by-step rebuild: [Setup topics 00–13](docs/guides/setup/README.md).
-Build sequence (optional): [Implementation plan](docs/guides/implementation-plan.md).
-Promote and tear down: [Deployment](docs/guides/deployment.md).
+| I want to… | Read |
+|------------|------|
+| Understand the project in ~10 minutes | This README → [security](docs/security.md) → [Proof](#proof) → [ADR-0005](docs/adr/0005-cosign-key-based-signing.md) |
+| Review design and controls | [architecture](docs/architecture.md) · [security](docs/security.md) · [deployment](docs/guides/deployment.md) · [ADRs](docs/adr/) |
+| Rebuild or operate | [getting-started](docs/guides/getting-started.md) · [setup 00–13](docs/guides/setup/README.md) · [runbooks](docs/runbooks/) |
+
+Skim = what and why. Design review = decisions and limits. Rebuild = ordered setup.
+
+Phase story (optional): [implementation plan](docs/guides/implementation-plan.md).
 
 ## Documentation map
 
