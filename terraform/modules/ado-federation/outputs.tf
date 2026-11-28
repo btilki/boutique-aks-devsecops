@@ -1,10 +1,10 @@
 output "identity_client_id" {
-  description = "Pipeline UAMI client ID — use in ADO ARM service connection."
+  description = "ADO pipeline identity client ID — use in ADO ARM service connection."
   value       = azurerm_user_assigned_identity.pipeline.client_id
 }
 
 output "identity_principal_id" {
-  description = "Pipeline UAMI principal ID."
+  description = "ADO pipeline identity principal ID."
   value       = azurerm_user_assigned_identity.pipeline.principal_id
 }
 

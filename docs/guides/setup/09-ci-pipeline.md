@@ -365,8 +365,8 @@ Requires `kustomize` on the agent and `persistCredentials: true` for Git push to
 | Symptom | Likely cause | Guide |
 |---------|--------------|-------|
 | `AADSTS700213` / federated credential | SC name mismatch | [ado-oidc.md](../../runbooks/ado-oidc.md) |
-| `denied: requested access denied` on ACR push | Missing AcrPush on pipeline UAMI | Topic 04 RBAC |
-| Key Vault access denied | Missing Secrets User on pipeline UAMI | Topic 04 RBAC |
+| `denied: requested access denied` on ACR push | Missing AcrPush on the pipeline identity | Topic 04 RBAC |
+| Key Vault access denied | Missing Secrets User on the pipeline identity | Topic 04 RBAC |
 | Trivy CRITICAL findings | Upstream CVE in image | [pipeline-failures.md](../../runbooks/ado-oidc.md) |
 | cosign sign fails | Wrong key format or passphrase | [pipeline-failures.md](../../runbooks/ado-oidc.md) |
 | Kyverno blocks unsigned pods | Policy not synced or wrong public key | [image-signature.md](../../runbooks/kyverno.md) |

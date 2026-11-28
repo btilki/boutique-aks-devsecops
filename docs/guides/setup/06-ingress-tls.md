@@ -82,7 +82,7 @@ Push to `main` (or your `targetRevision` branch).
 
 ### Goal
 
-Allow cert-manager pods to authenticate as the platform UAMI for Azure DNS TXT records.
+Allow cert-manager pods to authenticate as the platform identity for Azure DNS TXT records.
 
 ### Why this step is required
 

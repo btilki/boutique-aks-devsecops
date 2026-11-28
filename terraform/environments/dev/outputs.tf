@@ -71,14 +71,14 @@ output "aks_node_resource_group" {
 }
 
 output "platform_identity_client_id" {
-  description = "Platform UAMI client ID for Workload Identity."
+  description = "Platform identity client ID for Workload Identity."
   value       = module.identities.platform_identity_client_id
 }
 
 # Topic 04 outputs
 
 output "ado_pipeline_identity_client_id" {
-  description = "ADO pipeline UAMI client ID for ARM service connection."
+  description = "ADO pipeline identity client ID for ARM service connection."
   value       = module.ado_federation.identity_client_id
 }
 

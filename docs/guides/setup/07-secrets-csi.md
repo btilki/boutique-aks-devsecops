@@ -10,7 +10,7 @@ Related ADRs: — (see [07-security-architecture.md](../../architecture.md))
 
 ## Topic goal
 
-When you finish this topic, the CSI Secrets Store driver and Azure Key Vault provider run in `kube-system`. A test pod mounts a Key Vault secret at `/mnt/secrets` through the platform UAMI and WI. That validates the path for cosign keys (Topic 09) and Grafana (Topic 11).
+When you finish this topic, the CSI Secrets Store driver and Azure Key Vault provider run in `kube-system`. A test pod mounts a Key Vault secret at `/mnt/secrets` through the platform identity and Workload Identity. That validates the path for cosign keys (Topic 09) and Grafana (Topic 11).
 
 ## Why this topic is required
 
@@ -21,8 +21,8 @@ Secrets must not live in Git. Key Vault holds them; CSI mounts values at pod sta
 ## Before you begin
 
 - [ ] Key Vault exists (Topic 03): `terraform output key_vault_name`
-- [ ] Platform UAMI exists: `terraform output platform_identity_client_id`
-- [ ] Platform UAMI has Key Vault Secrets User on the vault (Topic 03 identities module)
+- [ ] Platform identity exists: `terraform output platform_identity_client_id`
+- [ ] Platform identity has Key Vault Secrets User on the vault (Topic 03 identities module)
 - [ ] Argo CD `platform-root` syncing
 
 ```bash
@@ -110,7 +110,7 @@ az keyvault secret show --vault-name "${KV_NAME}" --name csi-test-secret --query
 
 ### Goal
 
-Allow `csi-test-sa` pods to authenticate as the platform UAMI.
+Allow `csi-test-sa` pods to authenticate as the platform identity.
 
 ### Why this step is required
 
@@ -254,8 +254,8 @@ See how Topic 09 and 11 reuse the same pattern.
 
 | Workload | Namespace | SA annotation | Key Vault secret |
 |----------|-----------|---------------|------------------|
-| cosign (ADO) | N/A — uses OIDC pipeline identity | ADO UAMI | `cosign-private-key` (Topic 09) |
-| Grafana | `monitoring` | platform UAMI | `grafana-admin-password` (Topic 11) |
+| cosign (ADO) | N/A — uses OIDC pipeline identity | ADO pipeline identity | `cosign-private-key` (Topic 09) |
+| Grafana | `monitoring` | platform identity | `grafana-admin-password` (Topic 11) |
 
 After Step 7.5, remove or disable `csi-test` manifests so a non-ACR test image does not conflict with Kyverno (Topic 08).
 

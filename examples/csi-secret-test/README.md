@@ -4,7 +4,7 @@ Isolated test resources live in `gitops/platform/secrets-store-csi/` (namespace 
 
 ## Purpose
 
-Verify **Key Vault → Secrets Store CSI → pod volume mount** using the platform UAMI and Workload Identity.
+Verify **Key Vault → Secrets Store CSI → pod volume mount** using the platform identity and Workload Identity.
 
 ## Prerequisites
 

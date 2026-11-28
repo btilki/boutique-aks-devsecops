@@ -3,7 +3,7 @@
 Audience: Implementer
 Estimated time: 75 minutes
 Prerequisites: [03-cluster-resources.md](03-cluster-resources.md) ✅ complete
-Creates: Pipeline UAMI, federated identity credential, AcrPush + Key Vault Secrets User RBAC; ADO ARM service connection (GUI)
+Creates: ADO pipeline identity, federated identity credential, AcrPush + Key Vault Secrets User RBAC; ADO ARM service connection (GUI)
 Related ADRs: [0008](../../adr/0008-ado-prod-approval-gate.md) (trust foundation for CI gates)
 
 ---
@@ -110,7 +110,7 @@ ado_service_connection_name = "azure-boutique-oidc"
 
 ### Goal
 
-Create pipeline UAMI, federated credential, and RBAC assignments.
+Create the ADO pipeline identity, federated credential, and RBAC assignments.
 
 ### Why this step is required
 
@@ -158,7 +158,7 @@ Register the workload identity federation in Azure DevOps.
 
 ### Why this step is required
 
-ADO must map the service connection to the pipeline UAMI for token exchange.
+ADO must map the service connection to the pipeline identity for token exchange.
 
 ### Commands
 
@@ -186,7 +186,7 @@ Permissions: Project Administrator or equivalent to create service connections
 | Subscription ID | From `terraform output azure_subscription_id` | Your test subscription |
 | Subscription name | Select from dropdown | Display only |
 | Resource group | `rg-boutique-dev-gwc` | Scopes connection visibility |
-| Managed identity client ID | `terraform output -raw ado_pipeline_identity_client_id` | Pipeline UAMI — not platform UAMI |
+| Managed identity client ID | `terraform output -raw ado_pipeline_identity_client_id` | ADO pipeline identity — not the platform identity |
 | Tenant ID | `terraform output -raw azure_tenant_id` | Entra tenant |
 
 5. Check Grant access permission to all pipelines (or authorize per pipeline later)

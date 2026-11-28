@@ -32,10 +32,10 @@ Related: [architecture](architecture.md). Decisions: [ADR-0005](adr/0005-cosign-
 | Control | Where |
 |---------|--------|
 | ADO → Azure via **OIDC** (no long-lived pipeline secrets) | `terraform/modules/ado-federation/` · Topic [04](guides/setup/04-ado-oidc.md) |
-| Pipeline UAMI scoped for ACR push + Key Vault secret read | Terraform identities module |
+| ADO pipeline identity can push images to ACR and read Key Vault secrets | `terraform/modules/ado-federation/` · Topic [04](guides/setup/04-ado-oidc.md) |
 | GitHub holds desired state; Argo CD pulls Git | `gitops/` |
 | Prod promote needs **ADO environment approval** | [ADR-0008](adr/0008-ado-prod-approval-gate.md) · `pipelines/azure-pipelines-promote.yml` |
-| Stage / prod Argo apps: **manual sync** | Boutique Application CRs under `gitops/` |
+| Stage / prod Argo apps: **manual sync** | Boutique Application Custom Resources under `gitops/` |
 
 ### Design intent
 

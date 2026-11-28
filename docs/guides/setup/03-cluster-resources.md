@@ -3,14 +3,14 @@
 Audience: Implementer
 Estimated time: 120 minutes (AKS create ~15–20 min)
 Prerequisites: [02-azure-foundation.md](02-azure-foundation.md) ✅ complete
-Creates: AKS cluster (WI + OIDC), ACR, Key Vault, platform UAMI, RBAC (AcrPull, KV Secrets User, DNS Zone Contributor)
+Creates: AKS cluster (WI + OIDC), ACR, Key Vault, platform identity, RBAC (AcrPull, KV Secrets User, DNS Zone Contributor)
 Related ADRs: [0002](../../adr/0002-single-cluster-multi-namespace.md), [0011](../../adr/0011-aks-node-vm-sku.md)
 
 ---
 
 ## Topic goal
 
-Deploy AKS in `germanywestcentral` (system `Standard_D2s_v6`, user `Standard_D4s_v6`), private ACR, Key Vault, and RBAC so the kubelet pulls from ACR and the platform UAMI reads Key Vault and manages DNS for cert-manager.
+Deploy AKS in `germanywestcentral` (system `Standard_D2s_v6`, user `Standard_D4s_v6`), private ACR, Key Vault, and RBAC so the kubelet pulls from ACR and the platform identity reads Key Vault and manages DNS for cert-manager.
 
 ## Why this topic is required
 
@@ -60,7 +60,7 @@ Four new modules wired after Topic 02 modules. Example names:
 | AKS | `aks-boutique-dev-gwc` |
 | ACR | `acrboutiquedevgwc` |
 | Key Vault | `kv-boutique-dev-gwc` |
-| Platform UAMI | `uami-boutique-platform` |
+| Platform identity | `uami-boutique-platform` |
 
 ### Validation
 

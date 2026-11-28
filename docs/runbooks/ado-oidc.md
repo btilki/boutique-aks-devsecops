@@ -24,7 +24,7 @@ terraform output -raw ado_oidc_issuer
 | `AADSTS700213` subject mismatch | Service connection name ≠ Terraform subject | Rename SC or update tfvars and re-apply |
 | `AADSTS700211` issuer mismatch | Legacy `vstoken.dev.azure.com` vs Entra issuer | Align federated credential issuer with ADO UI |
 | Wrong org/project in subject | Typo in tfvars | Match `dev.azure.com/{org}` and project name exactly |
-| Pipeline cannot push ACR | UAMI missing AcrPush | Check identity role assignments (Topic 03/04) |
+| Pipeline cannot push ACR | Pipeline identity missing AcrPush | Check identity role assignments (Topic 03/04) |
 
 Copy **Issuer** and **Subject identifier** from the ADO service connection UI into the managed identity federated credential if they disagree with Terraform outputs.
 
