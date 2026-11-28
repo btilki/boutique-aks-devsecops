@@ -1,7 +1,7 @@
 # Tests — boutique-aks-devsecops
 
 **Maturity target:** Production reference (single AKS cluster test)
-**Authority:** [ROADMAP.md](../ROADMAP.md), [docs/implementation/plan.md](../docs/implementation/plan.md), [docs/architecture/01-requirements.md](../docs/architecture/01-requirements.md)
+**Authority:** [implementation-plan](../docs/guides/implementation-plan.md), [architecture](../docs/architecture.md)
 
 This directory holds **runnable** validation. Placeholder READMEs (no scripts yet) are intentional until tools are pinned and wired (do not invent greenwash tests).
 
@@ -12,14 +12,14 @@ This directory holds **runnable** validation. Placeholder READMEs (no scripts ye
 From repo root (macOS/Linux, tools from Topic 00):
 
 ```bash
-# Full PR gate set (same as azure-pipelines-pr.yml) — Topic 14
+# Full PR gate set (same as azure-pipelines-pr.yml) — PR pipeline YAML (optional)
 make pr-validate
 # or: ./tests/ci/pr-validate.sh
 
 # Or run pieces:
 make pre-commit
 ./tests/terraform/validate.sh
-make checkov                 # Topic 16
+make checkov                 # Checkov
 kyverno test policies/tests   # needs kyverno CLI ≈ versions.yaml ci.kyverno_cli
 
 # After live cluster exists — smokes (need kubectl + DNS/TLS)
@@ -64,7 +64,7 @@ Post-apply foundation (Topic 03+) — needs `az` login + Terraform outputs:
 | TEST-004 | `gitleaks` via pre-commit | Local / before commit |
 | TEST-005 | `yamllint` on `gitops|policies|pipelines` | Local / pre-commit |
 | TEST-006 | `kyverno test policies/tests` | Local (Kyverno CLI) |
-| TEST-006b | `./tests/ci/pr-validate.sh` / ADO PR pipeline | Local / PR (ADO Topics 14–16) |
+| TEST-006b | `./tests/ci/pr-validate.sh` / ADO PR pipeline | Local / optional ADO PR pipeline |
 | TEST-006c | `./tests/terraform/checkov.sh` | Local / PR Checkov job |
 | TEST-007 | ADO Validate stage + Mirror/scan/sign | `main` push (ADO) |
 | TEST-008 | `./tests/integration/dev-smoke.sh` | Post Topic 10 / manual |
@@ -82,11 +82,11 @@ There is **no GitHub Actions** CI for this repo. Gates:
 | Trigger | Pipeline | Tests |
 |---------|----------|-------|
 | Push `main` (paths: pipelines, versions, boutique gitops) | `pipelines/azure-pipelines.yml` | Validate vars + Trivy CRITICAL + cosign (TEST-007) |
-| PR to `main` (terraform/policies/pipelines/gitops/…) | `pipelines/azure-pipelines-pr.yml` | pre-commit + TF validate + Checkov + Kyverno (TEST-006b/c) — Topics 14–16 |
+| PR to `main` (terraform/policies/pipelines/gitops/…) | `pipelines/azure-pipelines-pr.yml` | pre-commit + TF validate + Checkov + Kyverno (TEST-006b/c) — optional PR gates |
 | Manual / promote | `pipelines/azure-pipelines-promote.yml` | Digest promote (stage/prod) |
 | Local hook / `make pr-validate` | `.pre-commit-config.yaml` + `tests/ci/` | TEST-001–006b |
 
-**Note:** Supply-chain pipeline keeps `pr: none` by design. Register the PR YAML as a **separate** ADO pipeline ([docs/setup/14-pr-ci.md](../docs/setup/14-pr-ci.md)). Live PR status is **apply-later** until ADO is reconnected.
+**Note:** Supply-chain pipeline keeps `pr: none` by design. Register the PR YAML as a **separate** ADO pipeline ([docs/guides/implementation-plan.md](../docs/guides/implementation-plan.md)). Live PR status is **apply-later** until ADO is reconnected.
 
 **Terraform pin:** Docs require Terraform `>= 1.6`; the ADO PR job downloads **`versions.yaml` → `ci.terraform`** (e.g. **1.9.8**). Keep local CLI compatible with `validate.sh`; CI may use a stricter patch pin.
 
@@ -107,6 +107,6 @@ There is **no GitHub Actions** CI for this repo. Gates:
 
 ## Related docs
 
-- Setup validation: [docs/setup/](../docs/setup/)
-- Troubleshooting: [docs/troubleshooting/](../docs/troubleshooting/)
+- Setup validation: [docs/guides/setup/](../docs/guides/setup/README.md)
+- Troubleshooting: [docs/runbooks/](../docs/runbooks/README.md)
 - Screenshots of green paths: [assets/images/setup/](../assets/images/setup/)

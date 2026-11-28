@@ -2,7 +2,7 @@
 
 Operational procedure for moving **the same signed digest** from dev → stage → prod on the single AKS cluster.
 
-**Related:** [12-promotion-stage-prod.md](../setup/12-promotion-stage-prod.md), [ADR-0008](../adr/0008-ado-prod-approval-gate.md)
+**Related:** [12-promotion-stage-prod.md](../guides/setup/12-promotion-stage-prod.md), [ADR-0008](../adr/0008-ado-prod-approval-gate.md), [deployment](../guides/deployment.md)
 
 ---
 
@@ -22,7 +22,6 @@ Operational procedure for moving **the same signed digest** from dev → stage �
 
 - [ ] Dev smoke test passes: `./tests/integration/dev-smoke.sh`
 - [ ] Grafana Boutique dashboard shows healthy frontend replicas
-- [ ] SLO error budget not exhausted ([boutique-availability.md](../slo/boutique-availability.md))
 - [ ] Kyverno policies enforcing signatures
 
 ---
@@ -108,6 +107,6 @@ Document incident in change log; do not sync prod.
 
 ## References
 
-- [promotion-failures.md](../troubleshooting/promotion-failures.md)
-- [argocd-sync.md](../troubleshooting/argocd-sync.md)
-- [image-signature.md](../troubleshooting/image-signature.md)
+- [argo-sync.md](argo-sync.md)
+- [kyverno.md](kyverno.md)
+- [deployment.md](../guides/deployment.md)

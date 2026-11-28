@@ -21,16 +21,16 @@ Declarative Kubernetes state managed by Argo CD: platform services and Online Bo
 
 ## Usage
 
-[docs/setup/05-gitops-bootstrap.md](../docs/setup/05-gitops-bootstrap.md)
+[docs/guides/setup/05-gitops-bootstrap.md](../docs/guides/setup/05-gitops-bootstrap.md)
 
 ## Related documentation
 
-- [docs/architecture/05-deployment-flow.md](../docs/architecture/05-deployment-flow.md)
+- [docs/architecture.md)
 
 ## Timing
 
 SETUP_REQUIRED (`bootstrap/`, `projects/`) Phase 5; platform/apps per later phases.
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../ROADMAP.md) and [docs/setup/README.md](../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../docs/guides/implementation-plan.md).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local ZAP baseline helper (Topic 20) — needs Docker + reachable HTTPS target.
+# Local ZAP baseline helper (ADR-0017, optional) — needs Docker + reachable HTTPS target.
 # Usage: ./tests/ci/dast-zap.sh [https://dev-boutique.example]
 # Default target from versions.yaml hostnames.boutique_dev when arg omitted.
 set -euo pipefail

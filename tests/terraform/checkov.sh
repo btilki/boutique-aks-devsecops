@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run Checkov against terraform/ using tests/terraform/.checkov.yaml
 # Usage: ./tests/terraform/checkov.sh
-# SETUP: docs/setup/16-iac-scanning.md
+# SETUP: optional Checkov — docs/guides/implementation-plan.md · tests/terraform/.checkov.yaml
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

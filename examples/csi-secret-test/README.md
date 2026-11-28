@@ -28,4 +28,4 @@ kubectl delete pod csi-test-pod -n csi-test
 
 ## Related
 
-- [docs/setup/07-secrets-csi.md](../../docs/setup/07-secrets-csi.md)
+- [docs/guides/setup/07-secrets-csi.md](../../docs/guides/setup/07-secrets-csi.md)

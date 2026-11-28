@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Verify ADO OIDC federation Terraform outputs and Azure federated credential existence.
 # Usage: scripts/verify-oidc-trust.sh
-# See docs/setup/04-ado-oidc.md and docs/troubleshooting/ado-oidc.md
+# See docs/guides/setup/04-ado-oidc.md and docs/runbooks/ado-oidc.md
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

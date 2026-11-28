@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Validate Terraform formatting and configuration for bootstrap and dev environment.
 # Usage: tests/terraform/validate.sh
-# See docs/setup/02-azure-foundation.md — run after Topic 02 file materialization.
+# See docs/guides/setup/02-azure-foundation.md — run after Topic 02.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

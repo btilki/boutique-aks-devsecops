@@ -1,6 +1,6 @@
 # Azure DevOps — Online Boutique v0.10.5 supply chain pipeline
 # Mirror upstream GAR -> ACR, Trivy CRITICAL gate, cosign sign (--tlog-upload=false)
-# SETUP: docs/setup/09-ci-pipeline.md
+# SETUP: docs/guides/setup/09-ci-pipeline.md
 
 trigger:
   branches:

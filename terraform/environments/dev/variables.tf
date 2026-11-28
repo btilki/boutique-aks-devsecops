@@ -16,7 +16,7 @@ variable "vnet_name" {
 }
 
 variable "vnet_address_space" {
-  description = "VNet CIDR — see docs/architecture/06-network-design.md."
+  description = "VNet CIDR — see docs/architecture.md."
   type        = list(string)
   default     = ["10.0.0.0/16"]
 }
@@ -68,13 +68,13 @@ variable "key_vault_name" {
 }
 
 variable "kv_purge_protection_enabled" {
-  description = "Key Vault purge protection (Topic 19). Default false for teardown-friendly reference."
+  description = "Key Vault purge protection (ADR-0016). Default false for teardown-friendly reference."
   type        = bool
   default     = false
 }
 
 variable "kv_network_acls_default_action" {
-  description = "Key Vault network ACL default (Allow|Deny). Deny requires AKS subnet service endpoint (Topic 19)."
+  description = "Key Vault network ACL default (Allow|Deny). Deny requires AKS subnet service endpoint (ADR-0016)."
   type        = string
   default     = "Allow"
 }
@@ -104,7 +104,7 @@ variable "kubernetes_version" {
 }
 
 variable "aks_network_policy" {
-  description = "AKS NetworkPolicy plugin (null | azure | calico). Set \"azure\" for Topic 15. Default null keeps Topics 00–13 behavior."
+  description = "AKS NetworkPolicy plugin (null | azure | calico). Set \"azure\" for optional NetworkPolicies. Default null keeps Topics 00–13 behavior."
   type        = string
   default     = null
 }
@@ -181,7 +181,7 @@ variable "ado_service_connection_name" {
 }
 
 variable "ado_federation_subject" {
-  description = "Subject identifier from ADO service connection form (Entra issuer). Copy after SC draft; see docs/setup/04-ado-oidc.md Step 4.4."
+  description = "Subject identifier from ADO service connection form (Entra issuer). Copy after SC draft; see docs/guides/setup/04-ado-oidc.md Step 4.4."
   type        = string
   default     = null
 }

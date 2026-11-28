@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local equivalent of pipelines/azure-pipelines-pr.yml (Topics 14 + 16).
+# Local equivalent of pipelines/azure-pipelines-pr.yml (optional PR gates).
 # Usage: ./tests/ci/pr-validate.sh
 # Requires: pre-commit, terraform (>=1.6), checkov, kyverno CLI (see versions.yaml ci.*)
 set -euo pipefail

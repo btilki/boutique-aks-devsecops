@@ -1,5 +1,5 @@
 # DAST variables — keep aligned with versions.yaml (dast / hostnames).
-# SETUP: docs/setup/20-dast.md · ADR-0017
+# SETUP: ADR-0017 (optional DAST)
 variables:
   zapImage: "ghcr.io/zaproxy/zaproxy:2.15.0"
   # Default target — override at queue time or in ADO variables

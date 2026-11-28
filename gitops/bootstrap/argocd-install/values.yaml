@@ -1,6 +1,6 @@
 # Argo CD Helm values — pinned to app version 2.10.7 (Helm chart 6.7.18).
 # Hostname TLS is configured in Topic 06 (ingress). Until then, use port-forward.
-# See versions.yaml and docs/setup/05-gitops-bootstrap.md
+# See versions.yaml and docs/guides/setup/05-gitops-bootstrap.md
 
 global:
   domain: argocd-boutique.biroltilki.art

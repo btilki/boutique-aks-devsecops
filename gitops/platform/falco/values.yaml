@@ -1,5 +1,5 @@
 # Cost-conscious Falco on AKS — modern eBPF, JSON to stdout (Promtail → Loki).
-# Chart pin: versions.yaml gitops.falco_chart · ADR-0015 · docs/setup/18-runtime-security.md
+# Chart pin: versions.yaml gitops.falco_chart · ADR-0015
 # SETUP: verify chart values schema on Artifact Hub if bumping major chart version.
 
 tty: true

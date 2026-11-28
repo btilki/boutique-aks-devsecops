@@ -24,4 +24,4 @@ Setup guide screenshots live under **`setup/`** using the naming pattern
 | [12-stage-boutique-homepage.png](setup/12-stage-boutique-homepage.png) | 12 Promotion | `stage-boutique.biroltilki.art` storefront |
 | [12-prod-boutique-homepage.png](setup/12-prod-boutique-homepage.png) | 12 Promotion | `boutique.biroltilki.art` storefront |
 
-Referenced from `docs/setup/` topic complete sections.
+Referenced from `docs/guides/setup/` topic complete sections.

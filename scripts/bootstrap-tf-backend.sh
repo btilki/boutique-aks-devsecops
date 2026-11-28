@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Optional helper for Topic 01 — docs/setup/01-terraform-bootstrap.md is authoritative.
+# Optional helper for Topic 01 — docs/guides/setup/01-terraform-bootstrap.md is authoritative.
 # Prints commands and optionally runs bootstrap init/plan/apply from repo root.
 set -euo pipefail
 
@@ -14,7 +14,7 @@ Usage: scripts/bootstrap-tf-backend.sh [--dry-run]
 Runs terraform init + plan in terraform/bootstrap/.
 Does NOT run apply unless you confirm interactively after reviewing the plan.
 
-The Setup Guide (docs/setup/01-terraform-bootstrap.md) remains the source of truth.
+The Setup Guide (docs/guides/setup/01-terraform-bootstrap.md) remains the source of truth.
 EOF
 }
 

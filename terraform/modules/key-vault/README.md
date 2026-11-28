@@ -14,7 +14,7 @@ Documented in `outputs.tf`. Consumed by environment root, GitOps docs, or ADO se
 
 ## Dependencies
 
-See [docs/implementation/plan.md](../../../docs/implementation/plan.md) for phase ordering.
+See [docs/guides/implementation-plan.md](../../../docs/guides/implementation-plan.md) for phase ordering.
 
 ## Usage
 
@@ -25,12 +25,12 @@ module "key-vault" {
 }
 ```
 
-See matching [docs/setup/](../../../docs/setup/) topic.
+See matching [docs/guides/setup/](../../../docs/guides/setup/) topic.
 
 ## Timing
 
 SETUP_REQUIRED — populated in Phases 2–4.
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../../ROADMAP.md) and [docs/setup/README.md](../../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../../docs/guides/implementation-plan.md).

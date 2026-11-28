@@ -1,7 +1,7 @@
 # Remote backend for the dev environment root module (single physical AKS platform).
 # Values must match terraform/bootstrap outputs after bootstrap apply.
 # Update literals if you used different names in terraform/bootstrap/terraform.tfvars.
-# See docs/setup/01-terraform-bootstrap.md Step 1.8.
+# See docs/guides/setup/01-terraform-bootstrap.md Step 1.8.
 
 terraform {
   backend "azurerm" {

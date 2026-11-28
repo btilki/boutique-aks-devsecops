@@ -1,7 +1,7 @@
 # Azure DevOps — PR static validation (shift-left)
 # pre-commit + Terraform validate + Checkov + Kyverno unit tests
 # Does NOT mirror/scan/sign images (see azure-pipelines.yml on main).
-# SETUP: docs/setup/14-pr-ci.md · docs/setup/16-iac-scanning.md
+# SETUP: optional PR gates — see docs/guides/implementation-plan.md · Checkov config in tests/terraform/
 # SCAFFOLD: register this YAML as a separate ADO pipeline; apply-later when Azure/ADO is live.
 
 trigger: none

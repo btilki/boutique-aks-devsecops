@@ -1,4 +1,4 @@
-# Shared LimitRange for Boutique namespaces (Topic 19 / ADR-0016).
+# Shared LimitRange for Boutique namespaces (ADR-0016).
 # Applies via base → overlays set namespace.
 apiVersion: v1
 kind: LimitRange

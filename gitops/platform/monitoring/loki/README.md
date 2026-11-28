@@ -6,6 +6,6 @@ In-cluster log store (SingleBinary) deployed via Argo CD. Replaces Azure Log Ana
 - **Sync wave:** 38 (before Promtail and kube-prometheus-stack)
 - **Grafana datasource:** configured in `kube-prometheus-stack/values.yaml`
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../../../ROADMAP.md) and [docs/setup/README.md](../../../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../../../docs/guides/implementation-plan.md).

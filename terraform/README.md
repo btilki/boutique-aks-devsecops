@@ -18,7 +18,7 @@ Azure infrastructure as code: remote state bootstrap, environment root for the s
 
 ## Usage
 
-See [docs/setup/01-terraform-bootstrap.md](../docs/setup/01-terraform-bootstrap.md) and following topics.
+See [docs/guides/setup/01-terraform-bootstrap.md](../docs/guides/setup/01-terraform-bootstrap.md) and following topics.
 
 ## Locked values
 
@@ -33,13 +33,13 @@ Leaf modules pin `azurerm ~> 3.100` in `versions.tf`. Do not commit `.terraform.
 
 ## Related documentation
 
-- [ARCHITECTURE.md](../ARCHITECTURE.md)
-- [docs/architecture/03-component-design.md](../docs/architecture/03-component-design.md)
+- [architecture](../docs/architecture.md)
+- [docs/architecture.md)
 
 ## Timing
 
 SETUP_REQUIRED — modules and env root populated Phases 1–4.
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../ROADMAP.md) and [docs/setup/README.md](../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../docs/guides/implementation-plan.md).

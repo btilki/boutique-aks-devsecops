@@ -19,8 +19,8 @@ kubectl get pods -n csi-test
 kubectl exec -n csi-test csi-test-pod -- cat /mnt/secrets/csi-test-secret
 ```
 
-Full prerequisites and cleanup: [csi-secret-test/README.md](csi-secret-test/README.md) · [docs/setup/07-secrets-csi.md](../docs/setup/07-secrets-csi.md)
+Full prerequisites and cleanup: [csi-secret-test/README.md](csi-secret-test/README.md) · [docs/guides/setup/07-secrets-csi.md](../docs/guides/setup/07-secrets-csi.md)
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers. See [ROADMAP.md](../ROADMAP.md) and [docs/setup/README.md](../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../docs/guides/implementation-plan.md).

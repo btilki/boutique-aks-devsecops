@@ -1,7 +1,7 @@
 # Dev environment root module — single physical AKS platform (Topics 02–04).
 # Topic 02: resource group, networking, DNS.
 # Topic 03: AKS, ACR, Key Vault, identities (modules added in Topic 03).
-# Topic 04: ADO OIDC federation (see docs/setup/04-ado-oidc.md).
+# Topic 04: ADO OIDC federation (see docs/guides/setup/04-ado-oidc.md).
 # Logging: in-cluster Loki + Promtail (ADR-0012); no Log Analytics by default.
 
 terraform {

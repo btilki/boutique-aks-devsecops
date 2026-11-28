@@ -71,7 +71,7 @@ variable "log_analytics_workspace_id" {
 }
 
 variable "service_cidr" {
-  description = "Kubernetes service CIDR — must not overlap the AKS node subnet (see docs/architecture/06-network-design.md)."
+  description = "Kubernetes service CIDR — must not overlap the AKS node subnet (see docs/architecture.md)."
   type        = string
   default     = "10.1.0.0/16"
 }
@@ -85,7 +85,7 @@ variable "dns_service_ip" {
 variable "network_policy" {
   description = <<-EOT
     Kubernetes NetworkPolicy plugin for Azure CNI. Null = no enforcement (policies may exist but are inert).
-    Set to \"azure\" for Azure Network Policy Manager when applying Topic 15 (Package 3).
+    Set to \"azure\" for Azure Network Policy Manager when enabling optional NetworkPolicies (ADR-0013).
     Changing this on an existing cluster often requires recreate — set at first apply when rebuilding.
   EOT
   type        = string

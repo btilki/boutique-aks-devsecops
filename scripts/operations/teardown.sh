@@ -7,7 +7,7 @@
 #   ./scripts/operations/teardown.sh --confirm destroy-boutique-platform --dry-run
 #   ./scripts/operations/teardown.sh --confirm destroy-boutique-platform --destroy-bootstrap
 #
-# See: docs/setup/13-teardown.md and docs/runbooks/teardown.md
+# See: docs/guides/setup/13-teardown.md and docs/runbooks/teardown.md
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -171,4 +171,4 @@ else
 fi
 
 echo ""
-echo "Teardown script finished. Review docs/setup/13-teardown.md for DNS registrar and ADO cleanup."
+echo "Teardown script finished. Review docs/guides/setup/13-teardown.md for DNS registrar and ADO cleanup."

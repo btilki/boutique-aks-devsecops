@@ -1,6 +1,6 @@
 # Operations scripts
 
-Guarded helpers for day-2 operations. **Do not** bypass `docs/setup/` procedures.
+Guarded helpers for day-2 operations. **Do not** bypass `docs/guides/setup/` procedures.
 
 | Script | Purpose |
 |--------|---------|
@@ -23,4 +23,4 @@ chmod +x scripts/operations/teardown.sh
 
 **Safety:** Requires exact confirmation phrase `destroy-boutique-platform`.
 
-**Authority:** [docs/setup/13-teardown.md](../../docs/setup/13-teardown.md) · [docs/runbooks/teardown.md](../../docs/runbooks/teardown.md)
+**Authority:** [docs/guides/setup/13-teardown.md](../../docs/guides/setup/13-teardown.md) · [docs/runbooks/teardown.md](../../docs/runbooks/teardown.md)

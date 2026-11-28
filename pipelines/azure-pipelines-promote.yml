@@ -1,6 +1,6 @@
 # Manual promotion pipeline — copy signed digests to stage/prod overlays after dev validation.
 # Requires ADO Environments: stage (no approval), prod (approval required).
-# SETUP: docs/setup/12-promotion-stage-prod.md
+# SETUP: docs/guides/setup/12-promotion-stage-prod.md
 
 trigger: none
 

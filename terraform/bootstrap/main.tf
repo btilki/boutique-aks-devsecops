@@ -1,6 +1,6 @@
 # Bootstrap stack: Azure Storage for Terraform remote state.
 # This stack uses local state (default). Do not configure a remote backend here.
-# See docs/setup/01-terraform-bootstrap.md.
+# See docs/guides/setup/01-terraform-bootstrap.md.
 
 terraform {
   required_version = ">= 1.6.0"

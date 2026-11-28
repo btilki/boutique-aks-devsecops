@@ -25,13 +25,13 @@ variable "log_analytics_workspace_id" {
 }
 
 variable "purge_protection_enabled" {
-  description = "Enable purge protection. Default false for cheap teardown; set true for long-lived envs (Topic 19). Soft-delete remains on."
+  description = "Enable purge protection. Default false for cheap teardown; set true for long-lived envs (ADR-0016). Soft-delete remains on."
   type        = bool
   default     = false
 }
 
 variable "network_acls_default_action" {
-  description = "Key Vault network ACL default action: Allow (reference default) or Deny (Topic 19 harden)."
+  description = "Key Vault network ACL default action: Allow (reference default) or Deny (ADR-0016 harden)."
   type        = string
   default     = "Allow"
 

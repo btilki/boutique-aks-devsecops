@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Guarded operational helpers. **Do not** replace documented setup steps in `docs/setup/`.
+Guarded operational helpers. **Do not** replace documented setup steps in `docs/guides/setup/`.
 
 ## Contents
 
@@ -21,6 +21,6 @@ Each script documents required flags (e.g. teardown `--confirm`) in matching set
 
 SETUP_REQUIRED / FEATURE_REQUIRED per phase.
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../ROADMAP.md) and [docs/setup/README.md](../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../docs/guides/implementation-plan.md).

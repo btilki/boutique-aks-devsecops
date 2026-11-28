@@ -33,4 +33,4 @@ data:
   README: |
     PolicyException examples belong in Git with ticket reference and expiry.
     Prefer Kustomize patches over exceptions for Online Boutique (ADR-0006).
-    See docs/setup/08-admission-policies.md
+    See docs/guides/setup/08-admission-policies.md

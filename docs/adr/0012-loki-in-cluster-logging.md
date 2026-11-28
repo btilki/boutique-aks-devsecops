@@ -25,6 +25,6 @@ The project needs centralized log search in Grafana for platform and Boutique tr
 
 ## References
 
-- [10-observability.md](../architecture/10-observability.md)
-- [11-observability.md](../setup/11-observability.md)
+- [architecture.md](../architecture.md) (observability)
+- [11-observability.md](../guides/setup/11-observability.md)
 - `gitops/platform/monitoring/loki/`, `gitops/platform/monitoring/promtail/`

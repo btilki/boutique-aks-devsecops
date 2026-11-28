@@ -1,4 +1,4 @@
-# OWASP ZAP baseline against Boutique storefront (Topic 20 / ADR-0017).
+# OWASP ZAP baseline against Boutique storefront (ADR-0017).
 # Manual pipeline only — needs live HTTPS ingress.
 parameters:
   - name: poolImage

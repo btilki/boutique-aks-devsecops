@@ -11,10 +11,10 @@ Shared cluster services deployed via Argo CD (`platform-root` Application):
 | Secrets Store CSI | `secrets-store-csi/` | 07 ✅ files |
 | Monitoring | `monitoring/` | 11 |
 
-See [docs/setup/06-ingress-tls.md](../../docs/setup/06-ingress-tls.md) for ingress + TLS bootstrap.
+See [docs/guides/setup/06-ingress-tls.md](../../docs/guides/setup/06-ingress-tls.md) for ingress + TLS bootstrap.
 
 Admission **policies** live in repo-root `policies/`, not here.
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../ROADMAP.md) and [docs/setup/README.md](../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../docs/guides/implementation-plan.md).

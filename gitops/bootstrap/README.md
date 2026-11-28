@@ -20,10 +20,10 @@ kubectl apply -k gitops/projects/
 kubectl apply -f gitops/bootstrap/root-app.yaml
 ```
 
-Full steps: [docs/setup/05-gitops-bootstrap.md](../../docs/setup/05-gitops-bootstrap.md)
+Full steps: [docs/guides/setup/05-gitops-bootstrap.md](../../docs/guides/setup/05-gitops-bootstrap.md)
 
 **Timing:** SETUP_REQUIRED — Phase 5.
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../ROADMAP.md) and [docs/setup/README.md](../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../docs/guides/implementation-plan.md).

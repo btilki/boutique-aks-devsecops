@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (scaffold — apply with Topic 18)
+Accepted (scaffold in Git — enable after rebuild; see ADR body)
 
 ## Context
 

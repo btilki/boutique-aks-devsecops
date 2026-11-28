@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Print Azure DevOps ARM service connection values from Terraform outputs.
-# Authority: docs/setup/04-ado-oidc.md — use these exact values in ADO GUI.
+# Authority: docs/guides/setup/04-ado-oidc.md — use these exact values in ADO GUI.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

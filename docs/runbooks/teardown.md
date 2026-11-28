@@ -1,12 +1,12 @@
 # Teardown runbook
 
 Audience: Operator
-Setup: Topic 13 · Roadmap Phase 14
-Authority: [`../setup/13-teardown.md`](../setup/13-teardown.md) is the source of truth for live steps
-Cost: [`../architecture/11-cost-model.md`](../architecture/11-cost-model.md) · [ADR-0010](../adr/0010-destroy-acr-on-teardown.md)
-Setup index: [`../setup/README.md`](../setup/README.md)
+Setup: Topic 13
+Authority: [`../guides/setup/13-teardown.md`](../guides/setup/13-teardown.md) is the source of truth for live steps
+Cost: [architecture](../architecture.md) · [ADR-0010](../adr/0010-destroy-acr-on-teardown.md)
+Setup index: [`../guides/setup/README.md`](../guides/setup/README.md)
 
-> When to use: you have a live reference cluster and need to stop ongoing cost (after tests or an early abort). The closed reference already completed Topic 13 — there is nothing to tear down today unless you have rebuilt. Authoritative numbered steps: [Topic 13](../setup/13-teardown.md).
+> When to use: you have a live reference cluster and need to stop ongoing cost (after tests or an early abort). The closed reference already completed Topic 13 — there is nothing to tear down today unless you have rebuilt. Authoritative numbered steps: [Topic 13](../guides/setup/13-teardown.md).
 
 ## Purpose
 
@@ -140,5 +140,5 @@ Not a substitute for Phase 14 teardown — control plane charges continue.
 
 ## References
 
-- [incident-response.md](incident-response.md) — if teardown triggered by incident
-- [01-terraform-bootstrap.md](../setup/01-terraform-bootstrap.md) — bootstrap recreation
+- [operations.md](../operations.md) — incident / day-2 context if teardown follows a failure
+- [01-terraform-bootstrap.md](../guides/setup/01-terraform-bootstrap.md) — bootstrap recreation

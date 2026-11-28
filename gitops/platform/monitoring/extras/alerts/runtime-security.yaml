@@ -1,4 +1,4 @@
-# Falco / runtime security alerts (Topic 18).
+# Falco / runtime security alerts (ADR-0015).
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -28,5 +28,5 @@ spec:
             description: >-
               One or more Falco pods are not Ready in namespace falco.
               Runtime detection may be degraded.
-            runbook_url: https://github.com/btilki/boutique-aks-devsecops/blob/main/docs/setup/18-runtime-security.md
+            runbook_url: https://github.com/btilki/boutique-aks-devsecops/blob/main/docs/adr/0015-falco-runtime-detection.md
             dashboard_url: https://grafana-boutique.biroltilki.art/dashboards

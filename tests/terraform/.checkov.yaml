@@ -1,6 +1,6 @@
-# Checkov — Terraform IaC scan (Package 4 / Topic 16)
+# Checkov — Terraform IaC scan (optional after rebuild)
 # Keep aligned with versions.yaml ci.checkov and tests/terraform/checkov.sh
-# Docs: docs/setup/16-iac-scanning.md
+# Docs: docs/guides/implementation-plan.md (optional IaC scan)
 
 compact: true
 quiet: true
@@ -15,7 +15,7 @@ soft-fail: false
 # --- Baseline skips (production reference tradeoffs) ---
 # Each ID is an accepted residual risk or deferred hardening item.
 # Remove an entry only when Terraform is changed to satisfy the check,
-# or when a Topic 14–20 (e.g. 19 KV ACL) explicitly closes it.
+# or when optional KV ACL hardening (ADR-0016) explicitly closes it.
 skip-check:
   # AKS — cost / single-cluster reference (ARCHITECTURE Limitations, ADR-0002)
   - CKV_AZURE_6    # API server authorized IP ranges — public API for test rebuild simplicity
@@ -39,11 +39,11 @@ skip-check:
   - CKV_AZURE_233  # Zone redundancy — cost
   - CKV_AZURE_237  # Dedicated data endpoints
 
-  # Key Vault — soft-delete on; purge protection + network ACL = Topic 19 (enable then remove these skips)
+  # Key Vault — soft-delete on; purge protection + network ACL = ADR-0016 (enable then remove these skips)
   - CKV_AZURE_42   # Recoverable / soft-delete nuance — soft_delete enabled in module
-  - CKV_AZURE_109  # Firewall rules — set kv_network_acls_default_action=Deny (Topic 19) then remove skip
-  - CKV_AZURE_110  # Purge protection — set kv_purge_protection_enabled=true (Topic 19) then remove skip
-  - CKV_AZURE_189  # Disable public network — satisfied when ACL Deny (Topic 19) then remove skip
+  - CKV_AZURE_109  # Firewall rules — set kv_network_acls_default_action=Deny (ADR-0016) then remove skip
+  - CKV_AZURE_110  # Purge protection — set kv_purge_protection_enabled=true (ADR-0016) then remove skip
+  - CKV_AZURE_189  # Disable public network — satisfied when ACL Deny (ADR-0016) then remove skip
 
   # Networking — HTTP:80 for cert-manager / redirect to HTTPS (Topic 06)
   - CKV_AZURE_160  # Restrict HTTP from internet — needed for HTTP→HTTPS redirect / ACME paths

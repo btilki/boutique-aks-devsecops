@@ -19,4 +19,4 @@ If you later manage Defender in-module, add an explicit `microsoft_defender { lo
 
 ## Related
 
-[docs/setup/18-runtime-security.md](../../../docs/setup/18-runtime-security.md)
+[docs/adr/0015-falco-runtime-detection.md](../../../docs/adr/0015-falco-runtime-detection.md)

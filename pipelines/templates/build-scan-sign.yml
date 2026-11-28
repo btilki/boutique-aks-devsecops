@@ -1,5 +1,5 @@
 # Mirror Online Boutique images, Trivy scan (CRITICAL gate), cosign sign by digest,
-# optional SPDX SBOM + cosign attest (Topic 17 / ADR-0014).
+# optional SPDX SBOM + cosign attest (ADR-0014).
 # Requires ADO OIDC service connection and cosign key pair in Key Vault (Topic 09 setup).
 stages:
   - stage: MirrorScanSign

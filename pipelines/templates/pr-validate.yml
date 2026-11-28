@@ -1,5 +1,5 @@
 # PR validation jobs — pre-commit, Terraform validate, Checkov, Kyverno unit tests.
-# Used by azure-pipelines-pr.yml. SETUP: docs/setup/14-pr-ci.md · docs/setup/16-iac-scanning.md
+# Used by azure-pipelines-pr.yml. Optional PR gates — docs/guides/implementation-plan.md
 parameters:
   - name: poolImage
     type: string

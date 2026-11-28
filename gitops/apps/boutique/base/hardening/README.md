@@ -1,4 +1,4 @@
-# Namespace hardening helpers (Topic 19 / ADR-0016)
+# Namespace hardening helpers (ADR-0016)
 
 | File | Role |
 |------|------|
@@ -7,8 +7,8 @@
 
 PSA labels are on `overlays/*/namespace.yaml` (`pod-security.kubernetes.io/*`).
 
-Setup: [docs/setup/19-namespace-hardening.md](../../../../../docs/setup/19-namespace-hardening.md)
+Setup: [docs/adr/0016-namespace-kv-hardening.md](../../../../../docs/adr/0016-namespace-kv-hardening.md)
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../../../../ROADMAP.md) and [docs/setup/README.md](../../../../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../../../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../../../../docs/guides/implementation-plan.md).

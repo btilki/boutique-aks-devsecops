@@ -19,12 +19,12 @@ Syscall-level runtime detection on AKS via Falco (**modern eBPF**). Logs JSON to
 
 ## Usage
 
-[docs/setup/18-runtime-security.md](../../../docs/setup/18-runtime-security.md)
+[docs/adr/0015-falco-runtime-detection.md](../../../docs/adr/0015-falco-runtime-detection.md)
 
 ## Timing
 
-Topic 18 (Package 6). The Application is **not** on the `platform-root` sync path until you add `falco/Application.yaml` to `gitops/platform/kustomization.yaml` during apply. Sync-wave **40** (after Kyverno 35, with monitoring ~38–45).
+Optional ([ADR-0015](../../../docs/adr/0015-falco-runtime-detection.md)). The Application is **not** on the `platform-root` sync path until you add `falco/Application.yaml` to `gitops/platform/kustomization.yaml`. Sync-wave **40** (after Kyverno 35, with monitoring ~38–45).
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../../ROADMAP.md) and [docs/setup/README.md](../../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../../docs/guides/implementation-plan.md).

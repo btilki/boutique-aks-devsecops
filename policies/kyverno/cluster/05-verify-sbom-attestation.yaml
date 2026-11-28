@@ -1,4 +1,4 @@
-# Verify SPDX SBOM cosign attestations on ACR images (Topic 17 / ADR-0014).
+# Verify SPDX SBOM cosign attestations on ACR images (ADR-0014).
 # SCAFFOLD: validationFailureAction is Audit until a full mirror+attest pipeline has run.
 # SETUP: replace public key with the same PEM as 02-verify-image-signatures.yaml;
 #        switch to Enforce only after cosign verify-attestation succeeds for all services.
@@ -12,7 +12,7 @@ metadata:
     policies.kyverno.io/severity: medium
     policies.kyverno.io/description: >-
       Requires cosign SPDX JSON attestations (predicate https://spdx.dev/Document)
-      on ACR images. Audit by default — see docs/setup/17-sbom-attestations.md.
+      on ACR images. Audit by default — see ADR-0014.
 spec:
   validationFailureAction: Audit
   background: true

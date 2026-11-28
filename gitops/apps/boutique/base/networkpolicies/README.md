@@ -1,4 +1,4 @@
-# Boutique NetworkPolicies (Package 3 / Topic 15)
+# Boutique NetworkPolicies (optional — ADR-0013)
 
 ## Intent
 
@@ -29,7 +29,7 @@ These objects are inert unless the cluster has a NetworkPolicy plugin:
 
 | Setting | Where |
 |---------|--------|
-| `network_policy = "azure"` | `terraform/modules/aks` via `var.network_policy` / env tfvars (Topic 15) |
+| `network_policy = "azure"` | `terraform/modules/aks` via `var.network_policy` / env tfvars (optional) |
 
 Azure CNI **without** `network_policy` stores policies but does not enforce them.
 
@@ -39,8 +39,8 @@ Included from [../kustomization.yaml](../kustomization.yaml). Overlays inherit a
 
 ## Related
 
-[docs/setup/15-network-policies.md](../../../../../docs/setup/15-network-policies.md)
+[docs/adr/0013-scaffold-first-phase15.md](../../../../../docs/adr/0013-scaffold-first-phase15.md)
 
-## Numbering
+## Docs
 
-Roadmap **Phase** numbers differ from Setup **Topic** numbers (for example Roadmap Phase 14 teardown = Setup Topic 13). See [ROADMAP.md](../../../../../ROADMAP.md) and [docs/setup/README.md](../../../../../docs/setup/README.md).
+Setup authority: [`docs/guides/setup/`](../../../../../docs/guides/setup/README.md) (topics 00–13). Phase map: [`implementation-plan`](../../../../../docs/guides/implementation-plan.md).

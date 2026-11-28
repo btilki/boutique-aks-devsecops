@@ -1,11 +1,14 @@
-# Runbooks
+# Runbooks — boutique-aks-devsecops
 
-Deep procedures for promotion, teardown, and lightweight incident response. Day-2 index and full ops suite: [`docs/operations/`](../operations/).
+Short fix guides for a **live** reference cluster. Day-2 context: [operations.md](../operations.md).
 
-> No live cluster today unless you have rebuilt after the closed reference. The reference Azure test already completed teardown — see [teardown.md](teardown.md). Rebuild first: [`setup/README.md`](../setup/README.md).
+> No live cluster today unless you have rebuilt after the closed reference. Rebuild first: [setup/README.md](../guides/setup/README.md).
 
-| Runbook | Phase |
-|---------|-------|
-| [promotion-rollback.md](promotion-rollback.md) | 12 ✅ |
-| [teardown.md](teardown.md) | 14 ✅ |
-| [incident-response.md](incident-response.md) | 13 ✅ |
+| Runbook | When to use |
+|---------|-------------|
+| [argo-sync.md](argo-sync.md) | App OutOfSync, stuck sync, or stage/prod not updating |
+| [ingress.md](ingress.md) | HTTPS, NGINX, or cert-manager DNS-01 problems |
+| [kyverno.md](kyverno.md) | Pods blocked by admission policy |
+| [ado-oidc.md](ado-oidc.md) | ADO pipeline cannot federate to Azure |
+| [promotion-rollback.md](promotion-rollback.md) | Bad digest promote; restore previous digests from Git |
+| [teardown.md](teardown.md) | Tear down the reference to stop cost |

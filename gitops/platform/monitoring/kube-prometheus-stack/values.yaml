@@ -1,6 +1,6 @@
 # kube-prometheus-stack Helm values — chart 58.2.2 per versions.yaml
 # Grafana: grafana-boutique.biroltilki.art (TLS via cert-manager)
-# SETUP: create Secret grafana-admin-credentials before sync (see docs/setup/11-observability.md)
+# SETUP: create Secret grafana-admin-credentials before sync (see docs/guides/setup/11-observability.md)
 
 fullnameOverride: kube-prometheus-stack
 
