@@ -265,7 +265,7 @@ git add .
 git status
 # Review: no terraform.tfvars, no *.pem, no .env files
 
-git commit -m "chore: initial commit — boutique-aks-devsecops scaffold"
+git commit -m "chore: initial commit — boutique-aks-devsecops"
 git push -u origin main
 ```
 

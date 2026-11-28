@@ -74,7 +74,7 @@ docs-check:
 	@test -f docs/adr/0010-destroy-acr-on-teardown.md
 	@test -f docs/adr/0011-aks-node-vm-sku.md
 	@test -f docs/adr/0012-loki-in-cluster-logging.md
-	@test -f docs/adr/0013-scaffold-first-phase15.md
+	@test -f docs/adr/0013-deferred-optional-controls.md
 	@test -f docs/adr/0014-sbom-cosign-attestations.md
 	@test -f docs/adr/0015-falco-runtime-detection.md
 	@test -f docs/adr/0016-namespace-kv-hardening.md

@@ -51,7 +51,7 @@ Build order used for the reference. Use setup topics for CLI steps—not this pa
 | 12 | Promote stage/prod | [12](setup/12-promotion-stage-prod.md) | [0008](../adr/0008-ado-prod-approval-gate.md) |
 | 13 | Teardown | [13](setup/13-teardown.md) | [0010](../adr/0010-destroy-acr-on-teardown.md) |
 
-Phases **0–13** were executed for the closed reference. Later hardening ideas (PR CI, NetworkPolicy enforcement, SBOM attest, Falco, KV ACL, optional DAST) may still appear as YAML or ADRs in Git ([ADR-0013](../adr/0013-scaffold-first-phase15.md) and later). They are **not** setup topics and are **not** claimed as lived Topics 00–13 proof.
+Phases **0–13** were executed for the closed reference. Optional hardening (PR CI, NetworkPolicy enforcement, SBOM attest, Falco, KV ACL, DAST) may still appear as YAML or ADRs in Git ([ADR-0013](../adr/0013-deferred-optional-controls.md) and later). There are **no** setup Topics beyond **13**; do not claim those optional files as lived Topics 00–13 proof.
 
 ## Milestones (historical)
 

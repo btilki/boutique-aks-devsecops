@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (scaffold in Git — enable after rebuild; see ADR body)
+Accepted (optional in Git — enable after rebuild)
 
 ## Context
 

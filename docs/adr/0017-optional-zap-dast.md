@@ -2,11 +2,11 @@
 
 ## Status
 
-Accepted (scaffold in Git — enable after rebuild; see ADR body)
+Accepted (optional in Git — enable after rebuild)
 
 ## Context
 
-Package 8 (Phase 22) adds dynamic application security testing against the lived Boutique storefront. The app is mirrored upstream (ADR-0009); DAST finds runtime/HTTP issues CI image scans cannot. Full authenticated/API scans are out of scope for the reference.
+This ADR adds optional dynamic application security testing against the Boutique storefront after a rebuild. The app is mirrored upstream ([ADR-0009](0009-mirror-upstream-images.md)); DAST finds runtime/HTTP issues CI image scans cannot. Full authenticated/API scans are out of scope for the reference.
 
 ## Decision
 

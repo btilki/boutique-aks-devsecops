@@ -2,7 +2,7 @@
 # pre-commit + Terraform validate + Checkov + Kyverno unit tests
 # Does NOT mirror/scan/sign images (see azure-pipelines.yml on main).
 # SETUP: optional PR gates — see docs/guides/implementation-plan.md · Checkov config in tests/terraform/
-# SCAFFOLD: register this YAML as a separate ADO pipeline; apply-later when Azure/ADO is live.
+# OPTIONAL: register this YAML as a separate ADO pipeline after a rebuild when Azure/ADO is live.
 
 trigger: none
 

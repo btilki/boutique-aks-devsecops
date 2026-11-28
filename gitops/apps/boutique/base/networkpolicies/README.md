@@ -39,7 +39,7 @@ Included from [../kustomization.yaml](../kustomization.yaml). Overlays inherit a
 
 ## Related
 
-[docs/adr/0013-scaffold-first-phase15.md](../../../../../docs/adr/0013-scaffold-first-phase15.md)
+[docs/adr/0013-deferred-optional-controls.md](../../../../../docs/adr/0013-deferred-optional-controls.md)
 
 ## Docs
 

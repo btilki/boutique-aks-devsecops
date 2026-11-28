@@ -36,7 +36,7 @@ Lived Topics **00–13** path (verify in files; details: [security](docs/securit
 |---------|----------------|
 | ADO **OIDC** | No long-lived Azure secrets in the pipeline ([Topic 04](docs/guides/setup/04-ado-oidc.md)) |
 | Mirror → **Trivy** → **cosign** | Scan CRITICAL, sign by digest ([Topic 09](docs/guides/setup/09-ci-pipeline.md) · [ADR-0005](docs/adr/0005-cosign-key-based-signing.md)) |
-| Kyverno **Enforce** (Boutique) | ACR allowlist, deny `:latest`, verify signatures, PSS baseline ([Topic 08](docs/guides/setup/08-admission-policies.md)) |
+| Kyverno **Enforce** (Boutique) | ACR allowlist, deny `:latest`, verify signatures, PSS (Pod Security Standards) baseline ([Topic 08](docs/guides/setup/08-admission-policies.md)) |
 | Key Vault + CSI | Secrets out of Git ([Topic 07](docs/guides/setup/07-secrets-csi.md)) |
 | Prod gate | ADO environment approval + manual Argo sync ([ADR-0008](docs/adr/0008-ado-prod-approval-gate.md)) |
 

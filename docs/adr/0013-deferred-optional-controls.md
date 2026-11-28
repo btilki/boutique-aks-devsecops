@@ -1,4 +1,4 @@
-# ADR-0013: Scaffold-first Phase 15+ (no live Azure required)
+# ADR-0013: Deferred optional controls (no setup topics beyond 13)
 
 ## Status
 
@@ -8,12 +8,12 @@ Accepted
 
 Setup Topics 00–13 were lived and the Azure test torn down. The repo remains a closed reference platform. Fuller DevSecOps controls (PR CI, NetworkPolicies, IaC scan, SBOM/attestations, runtime security, namespace/KV hardening, optional DAST) were deferred.
 
-Rebuilding Azure solely to author those features is costly and unnecessary for documentation and file layout.
+Rebuilding Azure solely to author those features is costly and unnecessary for documentation and file layout. Numbered setup guides for those controls were removed; rebuild authority stays Topics **00–13**.
 
 ## Decision
 
-1. **Scaffold in Git** — keep pipelines, policies, and GitOps/TF stubs for the deferred controls without requiring `terraform apply` or a live cluster.
-2. **No setup Topics 14–20** — those scaffold setup guides were removed from `docs/guides/setup/`. Rebuild authority stays Topics **00–13** only. Use ADRs 0014–0017 and in-tree YAML READMEs when enabling optional controls after a rebuild.
+1. Keep optional pipelines, policies, and GitOps/TF stubs **in Git** without requiring `terraform apply` or a live cluster.
+2. Do **not** restore setup Topics 14–20 under `docs/guides/setup/`. Enable optional controls after a rebuild using ADRs 0014–0017 and in-tree YAML READMEs.
 3. **Honesty** — “files present” is not the same as “lived on AKS” in Topics 00–13.
 
 ## Consequences

@@ -10,7 +10,7 @@ Related ADRs: [0003](../../adr/0003-kyverno-admission.md), [0005](../../adr/0005
 
 ## Topic goal
 
-When you finish this topic, Kyverno enforces admission: ACR allowlist, no `:latest`, cosign verify (public key placeholder until Topic 09), Pod Security baseline, and no privileged or hostPath access. `kyverno test` passes on the policy fixtures.
+When you finish this topic, Kyverno enforces admission: ACR allowlist, no `:latest`, cosign verify (public key placeholder until Topic 09), PSS (Pod Security Standards) baseline, and no privileged or hostPath access. `kyverno test` passes on the policy fixtures.
 
 ## Why this topic is required
 

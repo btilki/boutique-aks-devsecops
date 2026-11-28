@@ -2,11 +2,11 @@
 
 ## Status
 
-Accepted (scaffold in Git — enable after rebuild; see ADR body)
+Accepted (optional in Git — enable after rebuild)
 
 ## Context
 
-The lived reference has no runtime threat detection. Package 6 / Phase 20 needs a teachable control that fits the reference: single cluster, cost-conscious, in-cluster logs ([ADR-0012](0012-loki-in-cluster-logging.md)).
+The lived reference has no runtime threat detection. This ADR chooses a teachable control that fits the reference: single cluster, cost-conscious, in-cluster logs ([ADR-0012](0012-loki-in-cluster-logging.md)).
 
 Microsoft Defender for Containers is Azure-native but typically pairs with Log Analytics (ingestion cost) and was previously only ignored for Terraform drift — not provisioned as a first-class module.
 

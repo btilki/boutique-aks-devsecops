@@ -7,7 +7,7 @@
 - Usually pairs with **Log Analytics** / Defender plans (cost) — conflicts with [ADR-0012](../../../docs/adr/0012-loki-in-cluster-logging.md) default path.
 - This module already **`ignore_changes`** on `microsoft_defender` so subscription-level enablement does not fight Terraform.
 
-## Apply later (manual)
+## Enable after rebuild (manual)
 
 1. Azure Portal → **Microsoft Defender for Cloud** → Environment settings → subscription → enable **Containers** (and related plans as needed).
 2. Or use Azure CLI / Policy at subscription scope (outside this module).

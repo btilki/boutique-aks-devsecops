@@ -1,7 +1,7 @@
 # Azure DevOps — optional OWASP ZAP baseline DAST (ADR-0017)
 # Manual only. Requires live Boutique HTTPS (dev recommended).
 # SETUP: ADR-0017 (optional DAST)
-# SCAFFOLD: register as a separate ADO pipeline; do not add to PR or main supply-chain triggers.
+# OPTIONAL: register as a separate ADO pipeline; do not add to PR or main supply-chain triggers.
 
 trigger: none
 pr: none
