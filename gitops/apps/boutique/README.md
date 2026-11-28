@@ -6,16 +6,16 @@ Kustomize packaging for [Online Boutique v0.10.5](https://github.com/GoogleCloud
 
 ## Contents
 
-- `base/` — upstream-derived manifests; ACR image refs; patches for redis/busybox policy compliance; **NetworkPolicies** (`base/networkpolicies/`, optional NetworkPolicies (ADR-0013)); **hardening** quotas (`base/hardening/`, optional hardening (ADR-0016))
+- `base/` — upstream-derived manifests; ACR image refs; patches for redis/busybox policy compliance
 - `overlays/dev/` — `dev-boutique.biroltilki.art`, auto-sync, digest-pinned images
 - `overlays/stage/` — `stage-boutique.biroltilki.art`, manual sync
 - `overlays/prod/` — `boutique.biroltilki.art`, manual sync + ADO approval before Git update
 
 ## Prerequisites
 
-- Signed images in ACR (Phase 9)
-- Ingress + TLS (Phase 6)
-- Kyverno policies (Phase 8)
+- Signed images in ACR (Topic 09)
+- Ingress + TLS (Topic 06)
+- Kyverno policies (Topic 08)
 
 ## Usage
 
@@ -25,8 +25,6 @@ Kustomize packaging for [Online Boutique v0.10.5](https://github.com/GoogleCloud
 
 Topic 10: `base/`, `overlays/dev/`, `dev-application.yaml`, smoke test.
 Topic 12: `overlays/stage/`, `overlays/prod/`, promotion pipeline, smoke tests.
-optional NetworkPolicies (ADR-0013): NetworkPolicies in `base/networkpolicies/` (enforce with AKS `network_policy=azure`).
-optional hardening (ADR-0016): PSA labels on namespaces + ResourceQuota/LimitRange; optional KV ACL/purge.
 
 ## Docs
 

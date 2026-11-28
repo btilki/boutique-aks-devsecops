@@ -4,7 +4,7 @@ Three projects isolate destination namespaces. Apply before the root Application
 
 | Project | Destination namespaces | Typical Applications |
 |---------|------------------------|----------------------|
-| `platform` | `argocd`, `ingress-nginx`, `cert-manager`, `kyverno`, `kube-system`, `csi-test`, `falco` | `root`, `platform-root`, `apps-root`; ingress-nginx, cert-manager, Kyverno, CSI, Falco |
+| `platform` | `argocd`, `ingress-nginx`, `cert-manager`, `kyverno`, `kube-system`, `csi-test` | `root`, `platform-root`, `apps-root`; ingress-nginx, cert-manager, Kyverno, CSI |
 | `applications` | `boutique-dev`, `boutique-stage`, `boutique-prod` | `boutique-dev`, `boutique-stage`, `boutique-prod` |
 | `monitoring` | `monitoring`, `kube-system`, `default` | kube-prometheus-stack, Loki, Promtail, OpenTelemetry, monitoring-extras |
 

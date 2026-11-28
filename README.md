@@ -67,7 +67,7 @@ Screenshots from the reference run. The stack was deleted after that—these are
 
 ![ADO supply-chain pipeline success](assets/images/setup/09-ado-pipeline-supply-chain-success.png)
 
-**GitOps** — Argo CD apps Healthy (Falco stays opt-in):
+**GitOps** — Argo CD apps Healthy:
 
 ![Argo CD applications healthy](assets/images/setup/05-argocd-applications-healthy.png)
 
@@ -123,8 +123,6 @@ Phase story (optional): [implementation plan](docs/guides/implementation-plan.md
 This is a single Azure subscription and single region reference—not multi-cluster high availability, and not a service that stays online. Prod shares the same cluster as `dev` and `stage` (namespaces only).
 
 While active, cost was roughly €150–250/month. Teardown destroys ACR ([ADR-0010](docs/adr/0010-destroy-acr-on-teardown.md)), so a rebuild must re-mirror.
-
-Optional YAML (NetworkPolicy, Falco, SBOM attest, DAST, and similar) may still exist under `gitops/`, `policies/`, or `pipelines/`. It is **not** claimed as lived Topics 00–13 proof—see [security](docs/security.md#what-is-intentionally-not-claimed).
 
 To build again, follow [setup 00–13](docs/guides/setup/README.md).
 

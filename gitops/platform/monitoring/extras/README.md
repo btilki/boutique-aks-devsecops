@@ -4,7 +4,7 @@ Argo CD Application: **`monitoring-extras`** → this directory.
 
 | Path | Contents |
 |------|----------|
-| `alerts/` | PrometheusRules (`boutique-availability`, `platform-health`; `runtime-security` only when Falco is enabled — [ADR-0015](../../../../docs/adr/0015-falco-runtime-detection.md)) |
+| `alerts/` | PrometheusRules (`boutique-availability`, `platform-health`) |
 | `servicemonitors/` | Boutique frontend + ingress-nginx scrapes |
 | `dashboards/` | Grafana JSON → ConfigMaps labeled `grafana_dashboard=1` |
 

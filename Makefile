@@ -2,15 +2,13 @@
 # Does NOT install CLIs, apply Terraform, or deploy to the cluster.
 # Setup authority: docs/guides/setup/ (topics 00–13).
 
-.PHONY: help lint docs-check pre-commit pr-validate checkov
+.PHONY: help lint docs-check pre-commit
 
 help:
 	@echo "Targets:"
 	@echo "  make lint         - terraform fmt -check (when .tf files exist) + doc spines"
 	@echo "  make docs-check   - verify docs tree, setup 00–13, ADRs, runbooks, key repo files"
 	@echo "  make pre-commit   - run all pre-commit hooks"
-	@echo "  make checkov      - run Checkov on terraform/"
-	@echo "  make pr-validate  - local PR gates (pre-commit + TF + Checkov + kyverno)"
 
 lint:
 	@echo "==> doc spines"
@@ -74,11 +72,8 @@ docs-check:
 	@test -f docs/adr/0010-destroy-acr-on-teardown.md
 	@test -f docs/adr/0011-aks-node-vm-sku.md
 	@test -f docs/adr/0012-loki-in-cluster-logging.md
-	@test -f docs/adr/0013-deferred-optional-controls.md
-	@test -f docs/adr/0014-sbom-cosign-attestations.md
-	@test -f docs/adr/0015-falco-runtime-detection.md
-	@test -f docs/adr/0016-namespace-kv-hardening.md
-	@test -f docs/adr/0017-optional-zap-dast.md
+	@test ! -e docs/adr/0013-deferred-optional-controls.md
+	@test ! -e docs/adr/0014-sbom-cosign-attestations.md
 	@echo "==> runbooks (lean set)"
 	@test -f docs/runbooks/README.md
 	@test -f docs/runbooks/argo-sync.md
@@ -109,9 +104,3 @@ docs-check:
 
 pre-commit:
 	pre-commit run --all-files
-
-checkov:
-	./tests/terraform/checkov.sh
-
-pr-validate:
-	./tests/ci/pr-validate.sh

@@ -7,7 +7,6 @@ namespace: monitoring
 resources:
   - alerts/boutique-availability.yaml
   - alerts/platform-health.yaml
-  # Add alerts/runtime-security.yaml only with Falco (ADR-0015)
   - servicemonitors/boutique-frontend.yaml
   - servicemonitors/ingress-nginx.yaml
 

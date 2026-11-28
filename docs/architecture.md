@@ -140,6 +140,5 @@ While active, cost was roughly €150–250/month.
 - Multi-region HA or separate prod clusters
 - GitHub Actions (GitHub is VCS only; CI is Azure DevOps)
 - Live demo today (reference torn down)
-- Claiming optional YAML (NetworkPolicy, Falco, SBOM attest, DAST) as lived Topics 00–13 proof
 
 More: [security](security.md) · [operations](operations.md) · [ADRs](adr/README.md). Rebuild: [setup 00–13](guides/setup/README.md).

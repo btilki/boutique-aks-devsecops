@@ -68,13 +68,13 @@ variable "key_vault_name" {
 }
 
 variable "kv_purge_protection_enabled" {
-  description = "Key Vault purge protection (ADR-0016). Default false for teardown-friendly reference."
+  description = "Key Vault purge protection. Default false for teardown-friendly reference."
   type        = bool
   default     = false
 }
 
 variable "kv_network_acls_default_action" {
-  description = "Key Vault network ACL default (Allow|Deny). Deny requires AKS subnet service endpoint (ADR-0016)."
+  description = "Key Vault network ACL default (Allow|Deny). Deny requires AKS subnet service endpoint."
   type        = string
   default     = "Allow"
 }
@@ -104,7 +104,7 @@ variable "kubernetes_version" {
 }
 
 variable "aks_network_policy" {
-  description = "AKS NetworkPolicy plugin (null | azure | calico). Set \"azure\" for optional NetworkPolicies. Default null keeps Topics 00–13 behavior."
+  description = "AKS NetworkPolicy plugin (null | azure | calico). Default null (no NetworkPolicy enforcement)."
   type        = string
   default     = null
 }

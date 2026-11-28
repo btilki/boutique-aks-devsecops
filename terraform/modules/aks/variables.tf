@@ -84,8 +84,8 @@ variable "dns_service_ip" {
 
 variable "network_policy" {
   description = <<-EOT
-    Kubernetes NetworkPolicy plugin for Azure CNI. Null = no enforcement (policies may exist but are inert).
-    Set to \"azure\" for Azure Network Policy Manager when enabling optional NetworkPolicies (ADR-0013).
+    Kubernetes NetworkPolicy plugin for Azure CNI. Null = no NetworkPolicy enforcement.
+    Set to \"azure\" for Azure Network Policy Manager.
     Changing this on an existing cluster often requires recreate — set at first apply when rebuilding.
   EOT
   type        = string

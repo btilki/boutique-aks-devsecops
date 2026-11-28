@@ -51,7 +51,7 @@ Build order used for the reference. Use setup topics for CLI steps—not this pa
 | 12 | Promote stage/prod | [12](setup/12-promotion-stage-prod.md) | [0008](../adr/0008-ado-prod-approval-gate.md) |
 | 13 | Teardown | [13](setup/13-teardown.md) | [0010](../adr/0010-destroy-acr-on-teardown.md) |
 
-Phases **0–13** were executed for the closed reference. Optional hardening (PR CI, NetworkPolicy enforcement, SBOM attest, Falco, KV ACL, DAST) may still appear as YAML or ADRs in Git ([ADR-0013](../adr/0013-deferred-optional-controls.md) and later). There are **no** setup Topics beyond **13**; do not claim those optional files as lived Topics 00–13 proof.
+Phases **0–13** were executed for the closed reference. There are **no** setup Topics beyond **13**.
 
 ## Milestones (historical)
 
@@ -66,7 +66,7 @@ Phases **0–13** were executed for the closed reference. Optional hardening (PR
 
 **In:** one subscription, one region, one cluster, three namespaces, digest GitOps, short paid window then teardown.
 
-**Out:** multi-cluster HA, 24×7 ops, live demo today, claiming optional YAML as closed-reference proof.
+**Out:** multi-cluster HA, 24×7 ops, live demo today.
 
 More: [architecture — out of scope](../architecture.md#out-of-scope) · [security — not claimed](../security.md#what-is-intentionally-not-claimed).
 

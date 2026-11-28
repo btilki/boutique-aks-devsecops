@@ -2,8 +2,6 @@
 # Child Applications deploy Helm/manifests to their own namespaces.
 # Topic 06: ingress-nginx, cert-manager, argocd-ingress
 # Topics 07–08, 11: CSI, Kyverno, monitoring
-# Falco is omitted here (ADR-0015). Add falco/Application.yaml only when enabling
-# ADR-0015 so platform-root does not deploy an unproven DaemonSet.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 

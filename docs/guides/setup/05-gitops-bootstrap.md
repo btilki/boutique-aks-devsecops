@@ -65,7 +65,7 @@ Key files:
 ### Validation
 
 - [ ] Chart version `6.7.18` in `argocd-install/kustomization.yaml`
-- [ ] `gitops/platform/kustomization.yaml` lists platform Applications (ingress, cert-manager, CSI, Kyverno, monitoring). Falco stays out of that file by default (optional; see ADR-0015). Validate those workloads in Topics 06+; do not expect an empty directory.
+- [ ] `gitops/platform/kustomization.yaml` lists platform Applications (ingress, cert-manager, CSI, Kyverno, monitoring). Validate those workloads in Topics 06+; do not expect an empty directory.
 
 ---
 
@@ -315,7 +315,7 @@ argocd app list
 | Application | Project | Sync Status | Health |
 |-------------|---------|-------------|--------|
 | root | platform | Synced | Healthy |
-| platform-root | platform | Synced | Healthy (Application CRs for ingress, cert-manager, CSI, Kyverno, monitoring — Falco omitted by default) |
+| platform-root | platform | Synced | Healthy (Application CRs for ingress, cert-manager, CSI, Kyverno, monitoring) |
 | apps-root | platform | Synced | Healthy (creates boutique-dev/stage/prod Application CRs) |
 
 `gitops/platform` and `gitops/apps` already contain manifests for Topics 06–12. For Topic 05, only Argo CD, AppProjects, and root apps must be healthy; check child apps in their topics. `apps-root` uses project `platform` (Application CRs in `argocd`); Boutique overlays use `applications`.

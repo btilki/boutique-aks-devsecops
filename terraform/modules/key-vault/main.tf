@@ -11,7 +11,7 @@ resource "azurerm_key_vault" "this" {
   enable_rbac_authorization  = true
   tags                       = var.tags
 
-  # Default Allow keeps reference teardown simple. ADR-0016: set default_action = "Deny"
+  # Default Allow keeps reference teardown simple. Set default_action = "Deny" to harden.
   # and pass AKS subnet IDs (subnet must have Microsoft.KeyVault service endpoint).
   network_acls {
     default_action             = var.network_acls_default_action
