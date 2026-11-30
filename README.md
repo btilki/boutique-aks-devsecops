@@ -14,19 +14,31 @@
 
 This repository is a **DevSecOps** reference for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on Azure AKS. It shows how signed image digests, admission policy, and GitOps promotion work together on a single cluster.
 
-The stack includes Terraform, Argo CD, Kustomize overlays, Kyverno, Key Vault with the Secrets Store CSI driver, monitoring, and Azure DevOps pipelines. Platform engineering is how the system is delivered; **security controls on the path into the cluster** are what the reference is meant to demonstrate.
+Unsigned images, `:latest` tags, and long-lived CI secrets make it hard to trust what is actually running. If CI also deploys with `kubectl`, you end up with two sources of truth: the pipeline and Git. This project keeps **one** source of truth: Git. Azure DevOps mirrors Boutique into ACR, scans and cosign-signs digests, then commits GitOps overlays. Kyverno allows only the ACR, denies `:latest`, and verifies signatures on Boutique workloads. **Argo CD** applies whatever is recorded in Git. Pipelines do not call `kubectl` or `argocd sync`. Platform engineering is how the system is delivered; **security controls on the path into the cluster** are what the reference is meant to demonstrate.
 
-Images are pinned by **digest** (a fixed content hash) rather than floating tags such as `:latest`. Azure DevOps mirrors Boutique into ACR, scans and cosign-signs those digests, then updates the GitOps overlays. **Argo CD** applies whatever is recorded in Git. Pipelines do not call `kubectl` or `argocd sync`.
+The stack includes Terraform, Argo CD, Kustomize overlays, Kyverno, Key Vault with the Secrets Store CSI driver, monitoring, and Azure DevOps pipelines. Images are pinned by **digest** (a fixed content hash) rather than floating tags such as `:latest`. Production promotion requires an Azure DevOps environment approval and a manual Argo sync.
 
 Hard rule: **unsigned or floating tags should not reach the cluster.**
 
 This is a **closed reference architecture**. Setup Topics **00–13** were completed end to end, after which the paid Azure resources were deleted. There is no live AKS, ACR, or Key Vault left from that run.
 
-## Problem it solves
+## Where to start
 
-Unsigned images, `:latest` tags, and long-lived CI secrets make it hard to trust what is actually running. If CI also deploys with `kubectl`, you end up with two sources of truth: the pipeline and Git.
+| I want to… | Read |
+|------------|------|
+| Understand the project in ~10 minutes | This README → [security](docs/security.md) → [Proof](#proof) → [ADR-0005](docs/adr/0005-cosign-key-based-signing.md) |
+| Review design and controls | [architecture](docs/architecture.md) · [security](docs/security.md) · [deployment](docs/guides/deployment.md) · [ADRs](docs/adr/) |
+| Rebuild or operate | [getting-started](docs/guides/getting-started.md) · [setup 00–13](docs/guides/setup/README.md) · [runbooks](docs/runbooks/) |
 
-This project keeps **one** source of truth: Git. CI mirrors, scans, and signs images, then commits digests. Kyverno allows only the ACR, denies `:latest`, and verifies signatures on Boutique workloads. Argo CD syncs the cluster from Git. Production promotion requires an Azure DevOps environment approval and a manual Argo sync.
+Skim covers what and why. Design review covers decisions and limits. Rebuild follows the ordered setup topics.
+
+Pillars and guides: [architecture](docs/architecture.md) · [security](docs/security.md) · [operations](docs/operations.md) · [getting-started](docs/guides/getting-started.md) · [deployment](docs/guides/deployment.md) · [setup/](docs/guides/setup/README.md) · [runbooks/](docs/runbooks/README.md) · [adr/](docs/adr/README.md) · [implementation plan](docs/guides/implementation-plan.md).
+
+## Repo map
+
+![Boutique AKS DevSecOps — Repository Map and Navigation](assets/images/aks-devsecops-repository-map.jpg)
+
+Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (Azure DevOps supply chain).
 
 ## Security controls at a glance
 
@@ -75,6 +87,14 @@ These screenshots come from the reference run. The stack was deleted afterward, 
 
 ![Boutique dev homepage](assets/images/setup/10-dev-boutique-homepage.png)
 
+## Scope and limits
+
+This is a single Azure subscription and single region reference. It is not multi-cluster high availability, and it is not a service that stays online. Production shares the same cluster as `dev` and `stage` (namespaces only).
+
+While the reference was active, cost was roughly €150–250 per month. Teardown destroys ACR ([ADR-0010](docs/adr/0010-destroy-acr-on-teardown.md)), so a rebuild must re-mirror images.
+
+To build again, follow [setup 00–13](docs/guides/setup/README.md).
+
 ## Tech stack
 
 | Area | Tools used in this repo |
@@ -87,45 +107,22 @@ These screenshots come from the reference run. The stack was deleted afterward, 
 
 Security notes: [security](docs/security.md). Day-2 operations and runbooks: [operations](docs/operations.md).
 
-## Repo map
+## Quick clone
 
-![Boutique AKS DevSecOps — Repository Map and Navigation](assets/images/aks-devsecops-repository-map.jpg)
+```bash
+git clone https://github.com/btilki/boutique-aks-devsecops.git
+cd boutique-aks-devsecops
+```
 
-Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (Azure DevOps supply chain).
+Do not provision Azure from this README. Rebuild through [`docs/guides/setup/`](docs/guides/setup/README.md) and tear down with [`docs/runbooks/teardown.md`](docs/runbooks/teardown.md).
 
-## Where to start
+## License · Related
 
-| I want to… | Read |
+- Security: [`docs/security.md`](docs/security.md)
+- License: [`LICENSE`](LICENSE) (Apache 2.0)
+- Upstream app: [Google Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo)
+
+| Repository | Link |
 |------------|------|
-| Understand the project in ~10 minutes | This README → [security](docs/security.md) → [Proof](#proof) → [ADR-0005](docs/adr/0005-cosign-key-based-signing.md) |
-| Review design and controls | [architecture](docs/architecture.md) · [security](docs/security.md) · [deployment](docs/guides/deployment.md) · [ADRs](docs/adr/) |
-| Rebuild or operate | [getting-started](docs/guides/getting-started.md) · [setup 00–13](docs/guides/setup/README.md) · [runbooks](docs/runbooks/) |
-
-Skim covers what and why. Design review covers decisions and limits. Rebuild follows the ordered setup topics.
-
-Optional phase story: [implementation plan](docs/guides/implementation-plan.md).
-
-## Documentation map
-
-| Topic | Entry |
-|-------|--------|
-| Security (in the repo vs design intent) | [`docs/security.md`](docs/security.md) |
-| Architecture | [`docs/architecture.md`](docs/architecture.md) |
-| Operations | [`docs/operations.md`](docs/operations.md) |
-| Decisions | [`docs/adr/`](docs/adr/README.md) |
-| Guides | [`getting-started`](docs/guides/getting-started.md) · [`deployment`](docs/guides/deployment.md) |
-| Implementation plan | [`docs/guides/implementation-plan.md`](docs/guides/implementation-plan.md) |
-| Setup (00–13) | [`docs/guides/setup/`](docs/guides/setup/README.md) |
-| Runbooks | [`docs/runbooks/`](docs/runbooks/README.md) |
-
-## Scope and limits
-
-This is a single Azure subscription and single region reference. It is not multi-cluster high availability, and it is not a service that stays online. Production shares the same cluster as `dev` and `stage` (namespaces only).
-
-While the reference was active, cost was roughly €150–250 per month. Teardown destroys ACR ([ADR-0010](docs/adr/0010-destroy-acr-on-teardown.md)), so a rebuild must re-mirror images.
-
-To build again, follow [setup 00–13](docs/guides/setup/README.md).
-
-## License
-
-Apache 2.0 — see [`LICENSE`](LICENSE). Upstream app: [Google Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo).
+| boutique-eks-gitops | https://github.com/btilki/boutique-eks-gitops |
+| boutique-gke-sre | https://github.com/btilki/boutique-gke-sre |
