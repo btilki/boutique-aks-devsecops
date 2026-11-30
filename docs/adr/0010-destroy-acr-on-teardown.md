@@ -6,13 +6,13 @@ Accepted
 
 ## Context
 
-Test cost must stop cleanly when the project is not in use.
+Reference cost must stop cleanly when the project is not in use.
 
 ## Decision
 
-Phase 14 teardown **destroys ACR** along with AKS and other billable resources.
+Topic 13 teardown **destroys ACR** along with AKS and other billable resources.
 
 ## Consequences
 
 - **Positive:** No ongoing registry storage cost.
-- **Negative:** Full rebuild requires re-running mirror/sign pipeline (Phase 9).
+- **Negative:** A full rebuild requires re-running the Topic 09 mirror and sign pipeline.

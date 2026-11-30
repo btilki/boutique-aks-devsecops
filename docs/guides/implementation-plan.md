@@ -1,6 +1,6 @@
 # Implementation plan (slim)
 
-Optional background: **how the build was sequenced**. This is not a rebuild guide.
+Optional background on **how the build was sequenced**. This is not a rebuild guide.
 
 | Need | Go here |
 |------|---------|
@@ -13,10 +13,10 @@ Optional background: **how the build was sequenced**. This is not a rebuild guid
 
 Ship a **closed DevSecOps reference** for Online Boutique on one AKS cluster where:
 
-- **Git** holds desired state; Argo CD reconciles ([ADR-0004](../adr/0004-argocd-gitops.md)).
-- ADO mirrors, scans, and signs images, then commits **digests**—it does not talk to the cluster API for deploy.
-- Kyverno **Enforce** blocks unsigned / non-ACR / `:latest` Boutique images at admission ([ADR-0003](../adr/0003-kyverno-admission.md)).
-- People promote digests `dev → stage → prod`; prod needs **ADO environment approval** plus manual Argo sync ([ADR-0008](../adr/0008-ado-prod-approval-gate.md)).
+- **Git** holds desired state and Argo CD reconciles ([ADR-0004](../adr/0004-argocd-gitops.md)).
+- Azure DevOps mirrors, scans, and signs images, then commits **digests** — it does not talk to the cluster API for deploy.
+- Kyverno **Enforce** blocks unsigned, non-ACR, and `:latest` Boutique images at admission ([ADR-0003](../adr/0003-kyverno-admission.md)).
+- Operators promote digests `dev → stage → prod`; production needs **ADO environment approval** plus a manual Argo sync ([ADR-0008](../adr/0008-ado-prod-approval-gate.md)).
 - After proof, **teardown** stops Azure cost ([setup 13](setup/13-teardown.md)).
 
 ## Done means
@@ -25,14 +25,14 @@ For the closed reference run, “done” meant:
 
 1. Foundation up (remote state, VNet, AKS, ACR, Key Vault, DNS, OIDC).
 2. Argo CD syncs platform tools, then Boutique apps by digest.
-3. Digest → promote → prod approval + manual sync works.
+3. Digest → promote → production approval + manual sync works end to end.
 4. Ordered teardown leaves no orphan billable stack (ACR destroyed).
 
 Proof screenshots: [README — Proof](../../README.md#proof).
 
 ## Phase map → setup topics
 
-Build order used for the reference. Use setup topics for CLI steps—not this page.
+This is the build order used for the reference. Use the setup topics for CLI steps, not this page.
 
 | Phase | What it delivered | Setup topics | Key ADRs |
 |------:|-------------------|--------------|----------|
@@ -64,15 +64,15 @@ Phases **0–13** were executed for the closed reference. There are **no** setup
 
 ## Scope reminder
 
-**In:** one subscription, one region, one cluster, three namespaces, digest GitOps, short paid window then teardown.
+**In:** one subscription, one region, one cluster, three namespaces, digest GitOps, a short paid window, then teardown.
 
-**Out:** multi-cluster HA, 24×7 ops, live demo today.
+**Out:** multi-cluster HA, 24×7 operations, a live demo today.
 
 More: [architecture — out of scope](../architecture.md#out-of-scope) · [security — not claimed](../security.md#what-is-intentionally-not-claimed).
 
 ## How to read this repo
 
 1. Skim [README](../../README.md) → [architecture](../architecture.md) → [security](../security.md).
-2. Open ADRs for decisions you care about.
+2. Open ADRs for the decisions you care about.
 3. Rebuild with [setup](setup/README.md); promote with [deployment](deployment.md).
 4. Use this page only if you want the **phase story** behind that order.

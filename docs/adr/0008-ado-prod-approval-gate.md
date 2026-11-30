@@ -6,13 +6,13 @@ Accepted
 
 ## Context
 
-Prod promotion must have a human gate suitable for a solo builder without PR reviewer overhead.
+Production promotion needs a human gate that fits a solo builder without heavy PR reviewer overhead.
 
 ## Decision
 
-Require Azure DevOps environment approval before prod overlay updates. Stage uses manual Argo sync only (no ADO gate).
+Require Azure DevOps environment approval before production overlay updates. Stage uses manual Argo sync only (no Azure DevOps gate).
 
 ## Consequences
 
-- **Positive:** Simple, auditable prod gate in ADO.
-- **Negative:** No Git-level CODEOWNERS enforcement for prod.
+- **Positive:** A simple, auditable production gate inside Azure DevOps.
+- **Negative:** No Git-level CODEOWNERS enforcement for production changes.

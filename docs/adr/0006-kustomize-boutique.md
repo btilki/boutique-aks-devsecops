@@ -6,13 +6,13 @@ Accepted
 
 ## Context
 
-Online Boutique v0.10.5 ships Kubernetes manifests. We need digest-pinned images and env-specific ingress without forking Helm charts.
+Online Boutique v0.10.5 ships Kubernetes manifests. The reference needs digest-pinned images and environment-specific ingress without forking Helm charts.
 
 ## Decision
 
-Use Kustomize base (from upstream v0.10.5) plus overlays for dev/stage/prod.
+Use a Kustomize base (from upstream v0.10.5) plus overlays for `dev`, `stage`, and `prod`.
 
 ## Consequences
 
-- **Positive:** Native Argo CD support; clear per-env patches.
-- **Negative:** Upstream manifest upgrades require manual base refresh.
+- **Positive:** Native Argo CD support and clear per-environment patches.
+- **Negative:** Upstream manifest upgrades require a manual base refresh.

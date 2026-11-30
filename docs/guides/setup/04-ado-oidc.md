@@ -10,11 +10,11 @@ Related ADRs: [0008](../../adr/0008-ado-prod-approval-gate.md) (trust foundation
 
 ## Topic goal
 
-ADO pipelines sign in to Azure with OIDC workload identity federation — **no client secrets or PATs** in service connections. The pipeline identity can push to ACR and read Key Vault secrets (cosign key in Topic 09).
+Configure ADO pipelines to sign in to Azure through OIDC workload identity federation so service connections rely on **no client secrets or PATs**. The pipeline identity can push to ACR and read Key Vault secrets, including the cosign key you add in Topic 09.
 
 ## Why this topic is required
 
-Topic 09 CI uses OIDC, not long-lived secrets. The federation `subject` **must match** the ADO service connection name exactly.
+Topic 09 CI depends on OIDC rather than long-lived secrets. The federation `subject` **must match** the ADO service connection name exactly, or token exchange fails at runtime.
 
 ---
 
@@ -312,4 +312,4 @@ See [docs/runbooks/ado-oidc.md](../../runbooks/ado-oidc.md).
 
 ➡️ Continue to **[05-gitops-bootstrap.md](05-gitops-bootstrap.md)** (Topic 05).
 
-GitOps bootstrap can proceed in parallel after Topic 03, but complete Topic 04 before Topic 09 CI pipeline.
+You can start GitOps bootstrap after Topic 03, but complete Topic 04 before you wire Topic 09 CI so OIDC trust is already proven.

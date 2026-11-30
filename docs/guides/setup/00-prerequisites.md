@@ -11,17 +11,17 @@ Related: [Setup index](README.md) · [docs/architecture.md](../../architecture.m
 
 ## Topic goal
 
-Get your workstation and Azure access ready for Topic 01+. You should finish with supported CLI versions, the right subscription, D2s_v6/D4s_v6 available in `germanywestcentral`, GitHub `origin`, and passing pre-commit.
+Prepare your workstation and Azure access so you can start Topic 01 without surprises. When you finish, you will have supported CLI versions, the correct subscription selected, D2s_v6/D4s_v6 availability confirmed in `germanywestcentral`, GitHub configured as `origin`, and passing pre-commit checks.
 
 ## Why this topic is required
 
-Later setup steps assume these tools and accounts. Skipping checks here causes failures in Terraform, AKS, or GitOps topics.
+Every later setup step builds on these tools and accounts. Skipping validation here often leads to confusing failures in Terraform, AKS, or GitOps topics that are easier to prevent than to debug.
 
 ## Before you begin
 
-Run this guide once before [01-terraform-bootstrap.md](01-terraform-bootstrap.md). Run it again when you set up a new laptop, change subscriptions, or return after a long break (validation section only).
+Run this guide once before [01-terraform-bootstrap.md](01-terraform-bootstrap.md), then repeat the validation section when you set up a new laptop, change subscriptions, or return after a long break.
 
-For day-2 cluster work use [operations](../../operations.md) and [runbooks](../../runbooks/README.md), not this guide.
+For day-2 cluster work, use [operations](../../operations.md) and [runbooks](../../runbooks/README.md) instead of this guide.
 
 ## Prerequisites
 
@@ -35,11 +35,11 @@ For day-2 cluster work use [operations](../../operations.md) and [runbooks](../.
 
 Required knowledge: basic shell, Git, and cloud CLI usage. No prior AKS experience required.
 
-GitHub is the only Git remote (Argo CD, ADO, promotion). Azure DevOps is for CI and OIDC only. Set `origin` in Step 4; patch `<GITHUB_ORG>` and `<REPO_NAME>` in GitOps YAML in Topics 05–12.
+GitHub is the only Git remote for Argo CD, ADO integrations, and promotion. Azure DevOps is for CI and OIDC only. Set `origin` in Step 4, then patch `<GITHUB_ORG>` and `<REPO_NAME>` in GitOps YAML during Topics 05–12.
 
 ## Architecture context
 
-The platform is one AKS cluster in `germanywestcentral` (`Standard_D2s_v6` system pool, `Standard_D4s_v6` user pools). Versions are in [versions.yaml](../../../versions.yaml). Your workstation runs every CLI step from Topic 01 — there is no pre-built cluster.
+The platform is a single AKS cluster in `germanywestcentral` with a `Standard_D2s_v6` system pool and `Standard_D4s_v6` user pools. Pin versions from [versions.yaml](../../../versions.yaml). You run every CLI step from your workstation starting in Topic 01 — there is no pre-built cluster.
 
 ```mermaid
 flowchart LR
@@ -55,9 +55,9 @@ flowchart LR
 
 ### Step 1: Install core CLI tools
 
-Goal: Install Terraform, Azure CLI, kubectl, Helm, Git, Python 3, and pre-commit at least at the minimum versions in [versions.yaml](../../../versions.yaml).
+Goal: Install Terraform, Azure CLI, kubectl, Helm, Git, Python 3, and pre-commit at or above the minimum versions in [versions.yaml](../../../versions.yaml).
 
-Why: Later topics call these tools. Old versions often break providers and the Kubernetes API.
+Why: Later topics depend on these CLIs, and outdated versions frequently break providers or the Kubernetes API.
 
 Where: Your local machine (not Azure Cloud Shell for day-to-day work).
 
@@ -434,8 +434,8 @@ pre-commit run --all-files
 
 ## Common mistakes
 
-- Using Azure Cloud Shell as your only environment — fine for quick checks; keep Terraform and kubeconfig workflows on your primary machine.
-- Skipping the SKU check — Topic 03 `terraform apply` fails late with allocation errors.
+- Using Azure Cloud Shell as your only environment works for quick checks, but keep Terraform and kubeconfig workflows on your primary machine.
+- Skipping the SKU check means Topic 03 `terraform apply` fails late with allocation errors.
 - Committing `terraform.tfvars` with secrets — use `*.tfvars.example` only; real values stay local or in CI / OIDC.
 - Skipping the GitHub remote — pre-commit and GitOps topics fail without `.git` and a pushable `origin`.
 - Initializing the GitHub repo with a README when local files already exist — causes unrelated histories on first push; create an empty repo (Path B).
@@ -460,12 +460,12 @@ pre-commit run --all-files
 - [GitHub: Creating a new repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 - [GitHub CLI (`gh`)](https://cli.github.com/)
 - [ADR-0011: AKS node VM SKUs and region](../../adr/0011-aks-node-vm-sku.md)
-- [Architecture: requirements](../../architecture.md)
+- [Architecture](../../architecture.md)
 
 ---
 
 ## Next step
 
-When validation is complete, start [01-terraform-bootstrap.md](01-terraform-bootstrap.md) for remote Terraform state.
+Once validation is complete, continue to [01-terraform-bootstrap.md](01-terraform-bootstrap.md) to provision remote Terraform state.
 
-Finish Topic 00 validation before Topic 01.
+Complete Topic 00 validation before you start Topic 01.

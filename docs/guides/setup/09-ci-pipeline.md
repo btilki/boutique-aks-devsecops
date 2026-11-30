@@ -10,11 +10,11 @@ Related ADRs: [0005](../../adr/0005-cosign-key-based-signing.md), [0009](../../a
 
 ## Topic goal
 
-ADO CI mirrors all 11 Boutique v0.10.5 images to ACR, fails on Trivy CRITICAL, and cosign-signs each digest with `--tlog-upload=false`. Put the cosign public key in Git (`policies/kyverno/cluster/02-verify-image-signatures.yaml`) so Kyverno can verify.
+ADO CI mirrors all 11 Boutique v0.10.5 images to ACR, fails the build on Trivy CRITICAL findings, and cosign-signs each digest with `--tlog-upload=false`. Commit the cosign public key in Git (`policies/kyverno/cluster/02-verify-image-signatures.yaml`) so Kyverno can verify signatures at admission.
 
 ## Why this topic is required
 
-Topic 10 needs mirrored, signed digests in ACR before GitOps deploy.
+Topic 10 needs mirrored, signed digests in ACR before GitOps can deploy Boutique workloads safely.
 
 ---
 
@@ -80,7 +80,7 @@ Create a cosign key pair; store private key in Key Vault for the pipeline; retai
 
 ### Why this step is required
 
-ADR-0005 requires key-based signing. Keep the private key in Key Vault only. The pipeline reads it through OIDC and Key Vault Secrets User RBAC (Topic 04).
+ADR-0005 requires key-based signing with the private key in Key Vault only. The pipeline reads that secret through OIDC and Key Vault Secrets User RBAC from Topic 04.
 
 ### Commands
 

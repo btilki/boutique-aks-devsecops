@@ -10,11 +10,11 @@ Related ADRs: [0002](../../adr/0002-single-cluster-multi-namespace.md), [0011](.
 
 ## Topic goal
 
-Deploy AKS in `germanywestcentral` (system `Standard_D2s_v6`, user `Standard_D4s_v6`), private ACR, Key Vault, and RBAC so the kubelet pulls from ACR and the platform identity reads Key Vault and manages DNS for cert-manager.
+Deploy AKS in `germanywestcentral` (system pool `Standard_D2s_v6`, user pool `Standard_D4s_v6`) along with a private ACR, Key Vault, and RBAC so the kubelet pulls from ACR and the platform identity can read Key Vault secrets and manage DNS for cert-manager.
 
 ## Why this topic is required
 
-Topics 04–10 need a live cluster, ACR, and workload identity/OIDC. A separate apply from Topic 02 makes AKS issues easier to debug.
+Topics 04–10 need a live cluster, ACR, and workload identity/OIDC endpoints. Keeping this as a separate apply from Topic 02 makes AKS provisioning issues easier to isolate and fix.
 
 ---
 
@@ -282,7 +282,7 @@ Confirm you can authenticate to ACR and kubelet has AcrPull (pull test after fir
 
 ### Why this step is required
 
-CI and Kyverno assume images live in this registry only.
+CI and Kyverno assume every runtime image comes from this registry, so pull access must work before you mirror in Topic 09.
 
 ### Commands
 

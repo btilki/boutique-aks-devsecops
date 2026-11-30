@@ -23,10 +23,10 @@ kubectl logs -n cert-manager deploy/cert-manager --tail=50
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | Challenge `pending` | DNS NS not Azure | `dig NS biroltilki.art` must show Azure NS |
-| `azureDNS` auth error | Workload Identity / federated cred | Topic 06 WI steps for cert-manager SA |
-| Wrong zone / RG | Placeholder left in issuer | Patch ClusterIssuer hosted zone + RG |
+| `azureDNS` auth error | Workload Identity / federated cred | Topic 06 WI steps for the cert-manager service account |
+| Wrong zone / RG | Placeholder left in issuer | Patch ClusterIssuer hosted zone + resource group |
 | HTTP 404 / wrong host | Ingress host or TLS secret | Compare Ingress `spec.rules` and Certificate secretName |
-| Let's Encrypt `429` | Rate limit | Wait or use staging issuer for tests |
+| Let's Encrypt `429` | Rate limit | Wait or use the staging issuer for tests |
 
 ## Workload Identity check
 

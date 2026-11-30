@@ -6,9 +6,9 @@ Accepted (amended 2026-07-15 — Dsv6 test fallback)
 
 ## Context
 
-Platform runs in EU Central. VM SKUs must be available in the target region for this subscription. Verified via `az vm list-skus` (2026-07-14).
+The platform runs in EU Central. VM SKUs must be available in the target region for this subscription. Availability was verified with `az vm list-skus` (2026-07-14).
 
-During Topic 03 apply, subscription Standard DSv5 Family vCPU quota in `germanywestcentral` was 0 (`ErrCode_InsufficientVCPUQuota`), while Standard Dsv6 Family quota was 10. SKUs remain available in-region for both families.
+During the Topic 03 apply, subscription Standard DSv5 Family vCPU quota in `germanywestcentral` was 0 (`ErrCode_InsufficientVCPUQuota`), while Standard Dsv6 Family quota was 10. SKUs remain available in-region for both families.
 
 ## Decision
 
@@ -21,9 +21,9 @@ During Topic 03 apply, subscription Standard DSv5 Family vCPU quota in `germanyw
 
 ## Consequences
 
-- **Positive:** Dsv6 available with quota in this subscription; equivalent core/memory class to Dsv5 for test workloads.
-- **Negative:** Diverges from original Dsv5 cost estimates until DSv5 quota is increased.
-- **Operational:** Request DSv5 quota increase via Azure Portal if reverting to original SKUs later.
+- **Positive:** Dsv6 was available with quota in this subscription and offers an equivalent core/memory class to Dsv5 for reference workloads.
+- **Negative:** Cost estimates diverge from the original Dsv5 numbers until DSv5 quota is increased.
+- **Operational:** Request a DSv5 quota increase via Azure Portal if you later revert to the original SKUs.
 
 ## Validation
 

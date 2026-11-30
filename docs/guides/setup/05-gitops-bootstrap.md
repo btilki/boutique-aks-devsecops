@@ -10,11 +10,11 @@ Related ADRs: [0004](../../adr/0004-argocd-gitops.md)
 
 ## Topic goal
 
-Run Argo CD in `argocd`, create AppProjects `platform`, `applications`, and `monitoring`, and sync the root app-of-apps for `gitops/platform` and `gitops/apps`. Use port-forward for the UI until Topic 06 adds HTTPS ingress.
+Run Argo CD in the `argocd` namespace, create AppProjects `platform`, `applications`, and `monitoring`, and sync the root app-of-apps for `gitops/platform` and `gitops/apps`. Use port-forward for the UI until Topic 06 exposes HTTPS ingress.
 
 ## Why this topic is required
 
-Later topics assume Argo CD is running and workloads reconcile from GitHub.
+Later topics assume Argo CD is running and that platform and application workloads reconcile from GitHub.
 
 ---
 
@@ -41,7 +41,7 @@ Understand install order: Argo CD Helm → AppProjects → repository config →
 
 ### Why this step is required
 
-Applying Application CRDs before Argo CD is installed fails. Wrong order wastes debugging time.
+Applying Application CRDs before Argo CD exists fails immediately, and the wrong install order costs debugging time you can avoid.
 
 ### Commands
 
@@ -222,7 +222,7 @@ Replace `<GITHUB_ORG>` and `<REPO_NAME>` placeholders with your GitHub repositor
 
 ### Why this step is required
 
-Argo CD needs a real GitHub `repoURL`. **GitHub is the only Git host for this project** — not Azure Repos.
+Argo CD needs a real GitHub `repoURL`. **GitHub is the only Git host for this project**, not Azure Repos.
 
 ### Commands
 

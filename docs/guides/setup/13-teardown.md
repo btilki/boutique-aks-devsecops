@@ -4,7 +4,7 @@ Audience: Implementer
 Estimated time: 60 minutes (destroy may take 15–30 minutes)
 Prerequisites: [12-promotion-stage-prod.md](12-promotion-stage-prod.md) ✅ (or explicit decision to abandon the test)
 Destroys: AKS, ACR, Key Vault, VNet, Azure DNS zone, platform resource group
-Related: [ADR-0010](../../adr/0010-destroy-acr-on-teardown.md) · [cost model](../../architecture.md) · [Setup guide](README.md) · [Runbook](../../runbooks/teardown.md)
+Related: [ADR-0010](../../adr/0010-destroy-acr-on-teardown.md) · [architecture](../../architecture.md) · [Setup guide](README.md) · [Runbook](../../runbooks/teardown.md)
 
 > The prior test run already completed teardown. Use this topic after a full rebuild (Topics 00–12) or when you abort mid-run. Step order matches [teardown runbook](../../runbooks/teardown.md). Security notes: [security](../../security.md).
 
@@ -12,11 +12,11 @@ Related: [ADR-0010](../../adr/0010-destroy-acr-on-teardown.md) · [cost model](.
 
 ## Topic goal
 
-Destroy billable platform resources from Topics 02–04, including **ACR and mirrored images**; keep bootstrap state storage by default. Confirm no AKS or ACR remains in the subscription.
+Destroy billable platform resources from Topics 02–04, including **ACR and mirrored images**, while keeping bootstrap state storage by default. Verify that no AKS cluster or ACR registry remains in the subscription.
 
 ## Why this topic is required
 
-Stops ~€150–250/month burn. **ACR is destroyed on teardown** (ADR-0010)—rebuild requires Topic 09 remirror.
+Teardown stops roughly €150–250/month in ongoing cost. **ACR is destroyed on teardown** (ADR-0010), so any rebuild requires running Topic 09 to remirror images.
 
 ---
 
@@ -44,7 +44,7 @@ Prevent data loss surprises and stop automated jobs hitting a dying cluster.
 
 ### Why this step is required
 
-Pipelines and Argo CD will error loudly during destroy; ADO history remains but live resources should be intentionally stopped.
+Pipelines and Argo CD will error loudly during destroy. ADO history remains, but you should intentionally pause jobs that still target the cluster.
 
 ### Commands
 
@@ -290,7 +290,7 @@ Update [Setup Index](README.md) Topic 13 to ✅ when complete.
 ### Validation
 
 - [ ] Teardown checklist in [teardown.md](../../runbooks/teardown.md) reviewed
-- [ ] [threat-model.md](../../security.md) reviewed for your records
+- [ ] [security.md](../../security.md) reviewed for your records
 
 ---
 
@@ -321,7 +321,7 @@ Full reference: [teardown.md](../../runbooks/teardown.md)
 
 ## Setup guide complete
 
-Topics 00–13 cover the closed test path. Rebuild 00–12 when you need the platform again; run Topic 13 when you stop. Optional controls after rebuild (YAML and ADRs only, no extra setup topics): see [setup README](README.md#optional-after-rebuild--not-part-of-the-closed-reference).
+Topics 00–13 cover the closed test path. Rebuild 00–12 when you need the platform again, and run Topic 13 when you stop paying for billable Azure resources. There are **no** setup Topics beyond **13**.
 
 ---
 
@@ -329,6 +329,6 @@ Topics 00–13 cover the closed test path. Rebuild 00–12 when you need the pla
 
 | Document | Path |
 |----------|------|
-| Threat model | [threat-model.md](../../security.md) |
-| Incident response | [incident-response.md](../../operations.md) |
+| Security controls | [security.md](../../security.md) |
+| Day-2 / incident context | [operations.md](../../operations.md) |
 | Teardown runbook | [teardown.md](../../runbooks/teardown.md) |

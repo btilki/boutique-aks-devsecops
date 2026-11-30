@@ -12,7 +12,7 @@
 
 ## Prerequisites
 
-- Kyverno controller running (Phase 8)
+- Kyverno controller running (Topic 08)
 
 ## Usage
 
@@ -20,7 +20,7 @@
 
 ## Timing
 
-SETUP_REQUIRED — Phase 8 (controller + policies).
+Required for Topic 08 (controller + policies).
 
 ## Docs
 

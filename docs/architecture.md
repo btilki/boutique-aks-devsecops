@@ -2,15 +2,15 @@
 
 ## Context and goals
 
-This repo is a **DevSecOps** reference for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) **v0.10.5** on Azure AKS: signed digests, admission policy, and GitOps on one cluster.
+This repository is a **DevSecOps** reference for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) **v0.10.5** on Azure AKS. It shows how signed digests, admission policy, and GitOps work together on one cluster.
 
-Images are pinned by **digest** (`sha256:…`), not by floating tags like `:latest`. Azure DevOps mirrors Boutique into ACR, scans, cosign-signs digests, and updates GitOps overlays. **Argo CD** applies what is in Git. Pipelines do not call `kubectl` or `argocd sync`.
+Images are pinned by **digest** (`sha256:…`) rather than floating tags such as `:latest`. Azure DevOps mirrors Boutique into ACR, scans and cosign-signs those digests, then updates the GitOps overlays. **Argo CD** applies what is recorded in Git. Pipelines do not call `kubectl` or `argocd sync`.
 
-Hard rule: **unsigned or floating tags should not reach the cluster.** Kyverno enforces that for Boutique workloads.
+Hard rule: **unsigned or floating tags should not reach the cluster.** Kyverno enforces that rule for Boutique workloads.
 
-Security boundaries (identity, supply chain, admission, secrets): [security](security.md).
+Security boundaries for identity, supply chain, admission, and secrets are documented in [security](security.md).
 
-This is a **closed reference architecture**. Setup Topics **00–13** ran end to end; then paid Azure resources were destroyed. There is no live AKS, ACR, or Key Vault from that run. What you see here is the design in Git.
+This is a **closed reference architecture**. Setup Topics **00–13** ran end to end, after which the paid Azure resources were destroyed. There is no live AKS, ACR, or Key Vault left from that run. What remains in Git is the design and the reusable configuration.
 
 ## System overview
 
@@ -30,7 +30,7 @@ Three parts work together:
 | stage | `boutique-stage` | `stage-boutique.biroltilki.art` | Manual | — |
 | prod | `boutique-prod` | `boutique.biroltilki.art` | Manual | ADO environment approval ([ADR-0008](adr/0008-ado-prod-approval-gate.md)) |
 
-Platform hostnames (when rebuilt): `argocd-boutique.biroltilki.art`, `grafana-boutique.biroltilki.art`.
+Platform hostnames after a rebuild: `argocd-boutique.biroltilki.art`, `grafana-boutique.biroltilki.art`.
 
 ### Component diagram
 
@@ -89,7 +89,7 @@ flowchart LR
   Users((Users)) -->|HTTPS NGINX + cert-manager| Dev & Stage & Prod
 ```
 
-Promotion: same signed digest `dev → stage → prod`. Stage and prod need a manual Argo sync; prod also needs an ADO environment approval.
+Promotion moves the same signed digest from `dev → stage → prod`. Stage and prod need a manual Argo sync; prod also needs an Azure DevOps environment approval.
 
 ## Layers and repo paths
 
@@ -101,7 +101,7 @@ Promotion: same signed digest `dev → stage → prod`. Stage and prod need a ma
 | Policy | Kyverno cluster policies | `policies/` |
 | CI | Mirror / scan / sign / promote | `pipelines/` |
 
-Node pools (locked): system `Standard_D2s_v6`, user `Standard_D4s_v6` (autoscaler 1–3) — [ADR-0011](adr/0011-aks-node-vm-sku.md).
+Node pools are locked to system `Standard_D2s_v6` and user `Standard_D4s_v6` (autoscaler 1–3) — see [ADR-0011](adr/0011-aks-node-vm-sku.md).
 
 Logging stays in-cluster with Loki ([ADR-0012](adr/0012-loki-in-cluster-logging.md)). Log Analytics stays off on the default reference path.
 
@@ -133,12 +133,12 @@ Logging stays in-cluster with Loki ([ADR-0012](adr/0012-loki-in-cluster-logging.
 | Destroy ACR on teardown | Clean cost stop | Re-mirror on rebuild ([ADR-0010](adr/0010-destroy-acr-on-teardown.md)) |
 | No service mesh | Simpler ops | No mTLS mesh ([ADR-0007](adr/0007-no-service-mesh.md)) |
 
-While active, cost was roughly €150–250/month.
+While the reference was active, cost was roughly €150–250 per month.
 
 ## Out of scope
 
-- Multi-region HA or separate prod clusters
+- Multi-region HA or separate production clusters
 - GitHub Actions (GitHub is VCS only; CI is Azure DevOps)
-- Live demo today (reference torn down)
+- A live demo today (the reference was torn down)
 
 More: [security](security.md) · [operations](operations.md) · [ADRs](adr/README.md). Rebuild: [setup 00–13](guides/setup/README.md).

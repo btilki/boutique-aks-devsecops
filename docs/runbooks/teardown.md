@@ -10,7 +10,7 @@ Setup index: [`../guides/setup/README.md`](../guides/setup/README.md)
 
 ## Purpose
 
-Destroy billable Azure platform resources when the test is complete or paused long-term. **Never destroy the Terraform state bootstrap while platform resources still exist.**
+Destroy billable Azure platform resources when the reference run is complete or paused long-term. **Never destroy the Terraform state bootstrap while platform resources still exist.**
 
 ---
 
@@ -21,8 +21,8 @@ Destroy billable Azure platform resources when the test is complete or paused lo
 | AKS cluster | `terraform destroy` (dev) | Largest cost item |
 | ACR (+ all mirrored images) | Same | **Destroyed** per ADR-0010 |
 | Key Vault | Same | Soft-delete 7 days; purge for name reuse |
-| Azure DNS zone `biroltilki.art` | Same | Update registrar NS if zone removed |
-| VNet, NSG | Same | Platform RG removed |
+| Azure DNS zone `biroltilki.art` | Same | Update registrar NS if the zone is removed |
+| VNet, NSG | Same | Platform resource group removed |
 | Load balancers | Removed with AKS/ingress | Public IPs released |
 
 ## Retained by default
@@ -30,17 +30,17 @@ Destroy billable Azure platform resources when the test is complete or paused lo
 | Resource | Why |
 |----------|-----|
 | Bootstrap storage (TF state) | Faster rebuild (~€1–2/mo) |
-| Git repository / ADO project | Source of truth |
+| Git repository / Azure DevOps project | Source of truth |
 | Domain at registrar | You own `biroltilki.art` |
 
 ---
 
 ## Pre-teardown checklist
 
-- [ ] Export cosign **public** key from repo/KV if not already in Git (`policies/kyverno/...`)
+- [ ] Export the cosign **public** key from the repo/Key Vault if it is not already in Git (`policies/kyverno/...`)
 - [ ] Optional: `kubectl config` backup
-- [ ] Disable or pause ADO pipelines (avoid failed runs against dead cluster)
-- [ ] Confirm no production dependency on this test cluster
+- [ ] Disable or pause Azure DevOps pipelines (avoid failed runs against a dead cluster)
+- [ ] Confirm there is no production dependency on this test cluster
 - [ ] Run dry-run: `./scripts/operations/teardown.sh --confirm destroy-boutique-platform --dry-run`
 
 ---
@@ -54,7 +54,7 @@ argocd app delete boutique-prod boutique-stage boutique-dev --cascade 2>/dev/nul
 argocd app delete platform-root apps-root --cascade 2>/dev/null || true
 ```
 
-Skip if cluster already unreachable — Terraform destroy removes the cluster.
+Skip if the cluster is already unreachable — Terraform destroy removes the cluster.
 
 ### 2. Destroy platform (Terraform)
 
@@ -80,9 +80,9 @@ az acr list -o table
 az network dns zone list -o table
 ```
 
-Expect **no** platform RG, AKS, or ACR from this project.
+Expect **no** platform resource group, AKS, or ACR from this project.
 
-### 4. Key Vault soft-delete purge (if reusing name)
+### 4. Key Vault soft-delete purge (if reusing the name)
 
 ```bash
 az keyvault list-deleted -o table
@@ -91,7 +91,7 @@ az keyvault purge --name kv-boutique-dev-gwc   # your KV name
 
 ### 5. DNS registrar
 
-If Azure DNS zone was destroyed, remove NS delegation to Azure nameservers at your registrar (or point elsewhere).
+If the Azure DNS zone was destroyed, remove NS delegation to Azure nameservers at your registrar (or point elsewhere).
 
 ### 6. Optional — destroy bootstrap state
 
@@ -107,7 +107,7 @@ Only when fully decommissioning the project:
 
 | Task | Action |
 |------|--------|
-| Rebuild platform | Topics 01–12 from setup guide |
+| Rebuild platform | Topics 01–12 from the setup guide |
 | Restore images | Re-run Topic 09 mirror pipeline (ACR was destroyed) |
 | Cost check | `az consumption usage list` after 24–48h |
 
@@ -120,21 +120,21 @@ Only when fully decommissioning the project:
 | RG delete blocked | Empty nested resources; `az resource list -g <rg>` |
 | AKS delete timeout | Wait 15–30 min; retry `terraform destroy` |
 | KV name reserved | `az keyvault purge` |
-| Terraform state lock | Break lease on state blob in bootstrap storage |
-| Bootstrap destroy fails | Dev state still in container — destroy dev first |
+| Terraform state lock | Break the lease on the state blob in bootstrap storage |
+| Bootstrap destroy fails | Dev state still in the container — destroy dev first |
 
 ---
 
 ## Emergency stop (cost without full teardown)
 
-Scale user node pool to 0 (temporary):
+Scale the user node pool to 0 (temporary):
 
 ```bash
 az aks nodepool scale --cluster-name <aks> --resource-group <rg> \
   --name user --node-count 0
 ```
 
-Not a substitute for Phase 14 teardown — control plane charges continue.
+This is not a substitute for Topic 13 teardown — control plane charges continue.
 
 ---
 

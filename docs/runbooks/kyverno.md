@@ -5,14 +5,14 @@ Setup: Topic [08](../guides/setup/08-admission-policies.md) · Policies: `polici
 
 ## Purpose
 
-Unblock pods denied by Kyverno, or confirm a deny is correct.
+Unblock pods denied by Kyverno, or confirm that a deny is correct.
 
 ## Hard rules
 
 | Do | Do not |
 |----|--------|
 | Fix the image (ACR digest + signature) in Git | Disable Enforce permanently to “get green” |
-| Check which ClusterPolicy denied | Expand allowlists without a reason |
+| Check which ClusterPolicy denied the request | Expand allowlists without a clear reason |
 
 ## Quick triage
 
@@ -27,10 +27,10 @@ kubectl logs -n kyverno -l app.kubernetes.io/component=admission-controller --ta
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Non-ACR image | Registry allowlist | Mirror into ACR; update overlay digest |
-| `:latest` or tag-only | Deny latest / require digest | Pin `@sha256:…` in overlay |
-| Signature verify fail | Unsigned or wrong key | Re-run Topic 09 sign; confirm public key in policy |
-| Platform pod blocked | Allowlist too strict | Confirm platform NS excludes in policy |
+| Non-ACR image | Registry allowlist | Mirror into ACR; update the overlay digest |
+| `:latest` or tag-only | Deny latest / require digest | Pin `@sha256:…` in the overlay |
+| Signature verify fail | Unsigned or wrong key | Re-run Topic 09 sign; confirm the public key in the policy |
+| Platform pod blocked | Allowlist too strict | Confirm platform namespace excludes in the policy |
 
 ## Dry-run a known deny
 

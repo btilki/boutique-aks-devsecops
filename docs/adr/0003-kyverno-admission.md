@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Workload admission must enforce registry allowlist, deny `:latest`, verify cosign signatures, and apply Pod Security baseline.
+Workload admission must enforce a registry allowlist, deny `:latest`, verify cosign signatures, and apply a Pod Security baseline.
 
 ## Decision
 
@@ -14,5 +14,5 @@ Use Kyverno ClusterPolicy `verifyImages` and validation rules. Do not enable Azu
 
 ## Consequences
 
-- **Positive:** Kubernetes-native policies; `kyverno test` in CI.
-- **Negative:** No subscription-level guardrails; policy/Kyverno version alignment required.
+- **Positive:** Kubernetes-native policies and `kyverno test` in local or CI checks.
+- **Negative:** No subscription-level guardrails; Kyverno and policy versions must stay aligned.

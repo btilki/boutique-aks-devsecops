@@ -26,7 +26,7 @@ Full steps: [docs/guides/setup/01-terraform-bootstrap.md](../../docs/guides/setu
 
 ## Timing
 
-SETUP_REQUIRED — Phase 1.
+Required — Topic 01.
 
 ## Docs
 

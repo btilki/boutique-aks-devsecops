@@ -5,7 +5,7 @@ Setup: Topic [04](../guides/setup/04-ado-oidc.md)
 
 ## Purpose
 
-Fix Azure DevOps pipelines that cannot federate to Azure (mirror / sign / promote fail at login).
+Fix Azure DevOps pipelines that cannot federate to Azure when mirror, sign, or promote fails at login.
 
 ## Quick outputs
 
@@ -21,12 +21,12 @@ terraform output -raw ado_oidc_issuer
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| `AADSTS700213` subject mismatch | Service connection name ≠ Terraform subject | Rename SC or update tfvars and re-apply |
-| `AADSTS700211` issuer mismatch | Legacy `vstoken.dev.azure.com` vs Entra issuer | Align federated credential issuer with ADO UI |
-| Wrong org/project in subject | Typo in tfvars | Match `dev.azure.com/{org}` and project name exactly |
-| Pipeline cannot push ACR | Pipeline identity missing AcrPush | Check identity role assignments (Topic 03/04) |
+| `AADSTS700213` subject mismatch | Service connection name ≠ Terraform subject | Rename the service connection or update tfvars and re-apply |
+| `AADSTS700211` issuer mismatch | Legacy `vstoken.dev.azure.com` vs Entra issuer | Align the federated credential issuer with the Azure DevOps UI |
+| Wrong org/project in subject | Typo in tfvars | Match `dev.azure.com/{org}` and the project name exactly |
+| Pipeline cannot push ACR | Pipeline identity missing AcrPush | Check identity role assignments (Topics 03/04) |
 
-Copy **Issuer** and **Subject identifier** from the ADO service connection UI into the managed identity federated credential if they disagree with Terraform outputs.
+If the Azure DevOps service connection UI disagrees with Terraform outputs, copy **Issuer** and **Subject identifier** from that UI into the managed identity federated credential.
 
 ## Verify script
 

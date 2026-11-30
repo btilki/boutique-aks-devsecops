@@ -6,7 +6,7 @@ Managed identities and Workload Identity wiring.
 
 ## Inputs
 
-Documented in `variables.tf` (Phase 2–4). See `terraform.tfvars.example` in environment root.
+Documented in `variables.tf` (Topics 02–04). See `terraform.tfvars.example` in environment root.
 
 ## Outputs
 
@@ -29,7 +29,7 @@ See matching [docs/guides/setup/](../../../docs/guides/setup/) topic.
 
 ## Timing
 
-SETUP_REQUIRED — populated in Phases 2–4.
+Required — populated in Topics 02–04.
 
 ## Docs
 

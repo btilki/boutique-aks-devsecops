@@ -4,17 +4,17 @@ Audience: Implementer
 Estimated time: 75 minutes
 Prerequisites: [03-cluster-resources.md](03-cluster-resources.md) ✅ · [05-gitops-bootstrap.md](05-gitops-bootstrap.md) ✅ · [06-ingress-tls.md](06-ingress-tls.md) recommended
 Creates: CSI driver 1.4.0, Azure provider 1.5.0, test SecretProviderClass + pod in `csi-test`
-Related ADRs: — (see [07-security-architecture.md](../../architecture.md))
+Related ADRs: — (see [architecture](../../architecture.md))
 
 ---
 
 ## Topic goal
 
-When you finish this topic, the CSI Secrets Store driver and Azure Key Vault provider run in `kube-system`. A test pod mounts a Key Vault secret at `/mnt/secrets` through the platform identity and Workload Identity. That validates the path for cosign keys (Topic 09) and Grafana (Topic 11).
+By the end of this topic, the CSI Secrets Store driver and Azure Key Vault provider run in `kube-system`, and a test pod mounts a Key Vault secret at `/mnt/secrets` through the platform identity and Workload Identity. That end-to-end path is what Topics 09 (cosign) and 11 (Grafana) reuse.
 
 ## Why this topic is required
 
-Secrets must not live in Git. Key Vault holds them; CSI mounts values at pod start with least privilege.
+Secrets must not live in Git. Key Vault stores them, and CSI mounts values when pods start, using least-privilege access per workload.
 
 ---
 
@@ -248,7 +248,7 @@ See how Topic 09 and 11 reuse the same pattern.
 
 ### Why this step is required
 
-`csi-test` is for validation only. Real workloads use the same WI and SecretProviderClass model.
+The `csi-test` namespace is for validation only; production workloads reuse the same Workload Identity and SecretProviderClass model.
 
 ### Reference pattern
 
@@ -257,7 +257,7 @@ See how Topic 09 and 11 reuse the same pattern.
 | cosign (ADO) | N/A — uses OIDC pipeline identity | ADO pipeline identity | `cosign-private-key` (Topic 09) |
 | Grafana | `monitoring` | platform identity | `grafana-admin-password` (Topic 11) |
 
-After Step 7.5, remove or disable `csi-test` manifests so a non-ACR test image does not conflict with Kyverno (Topic 08).
+After Step 7.5, remove or disable the `csi-test` manifests so a non-ACR test image does not conflict with Kyverno enforcement in Topic 08.
 
 ---
 

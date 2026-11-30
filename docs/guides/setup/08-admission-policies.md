@@ -10,11 +10,11 @@ Related ADRs: [0003](../../adr/0003-kyverno-admission.md), [0005](../../adr/0005
 
 ## Topic goal
 
-When you finish this topic, Kyverno enforces admission: ACR allowlist, no `:latest`, cosign verify (public key placeholder until Topic 09), PSS (Pod Security Standards) baseline, and no privileged or hostPath access. `kyverno test` passes on the policy fixtures.
+When you finish this topic, Kyverno enforces admission for an ACR allowlist, a ban on `:latest`, cosign verification (public key placeholder until Topic 09), PSS baseline, and blocks on privileged or hostPath access. The `kyverno test` suite passes on the policy fixtures.
 
 ## Why this topic is required
 
-Topic 09 signs images in CI. Kyverno blocks non-compliant workloads at admission so unsigned or public-registry images cannot run despite pipeline gates.
+Topic 09 signs images in CI, and Kyverno blocks non-compliant workloads at admission so unsigned or public-registry images cannot run even if they slip past pipeline gates.
 
 ---
 
@@ -300,4 +300,4 @@ Update [Setup Index](README.md) Topic 08 to ✅ when complete.
 
 ➡️ Continue to **[09-ci-pipeline.md](09-ci-pipeline.md)** (Topic 09) to mirror, scan, and sign Boutique images.
 
-After signing, update `02-verify-image-signatures.yaml` PEM and re-sync policies before **[10-boutique-dev.md](10-boutique-dev.md)**.
+After signing completes, update the PEM in `02-verify-image-signatures.yaml` and re-sync policies before you open **[10-boutique-dev.md](10-boutique-dev.md)**.

@@ -1,10 +1,10 @@
 # Deployment
 
-How images reach **prod** in this repo: CI updates Git digests; Argo CD syncs the cluster. Pipelines do not call `kubectl` or `argocd sync`.
+This guide explains how images reach **prod** in this repository: CI updates digests in Git, and Argo CD syncs the cluster. Pipelines do not call `kubectl` or `argocd sync`.
 
-Security gates on the path: Trivy + cosign before a digest lands in Git; Kyverno at admission; ADO environment approval before prod. Details: [security](../security.md).
+Security gates on that path include Trivy and cosign before a digest lands in Git, Kyverno at admission, and an Azure DevOps environment approval before production. Details: [security](../security.md).
 
-More detail: [architecture](../architecture.md) · [operations](../operations.md). Full rebuild: [setup topics 00–13](setup/README.md). Phase map: [implementation plan](implementation-plan.md).
+More context: [architecture](../architecture.md) · [operations](../operations.md). Full rebuild: [setup topics 00–13](setup/README.md). Phase map: [implementation plan](implementation-plan.md).
 
 ## Paths to production
 
@@ -25,15 +25,15 @@ The Makefile does **not** deploy workloads. Use [`make lint` / `make docs-check`
 4. **Stage:** merge → manual Sync in Argo CD.
 5. **Prod:** wait for ADO environment approval → merge/job → manual Sync.
 
-Hard rules: same digest across envs; do not skip stage on the happy path; do not retag.
+Hard rules: keep the same digest across environments, do not skip stage on the happy path, and do not retag images.
 
 ## Rollback
 
-Desired state lives in Git. Prefer `git revert` of the digest commit, then sync Argo if the env is manual.
+Desired state lives in Git. Prefer `git revert` of the digest commit, then sync Argo if the environment uses manual sync.
 
 | Anti-pattern | Why |
 |--------------|-----|
-| `kubectl rollout undo` only | Next Argo sync puts the bad digest back |
+| `kubectl rollout undo` only | The next Argo sync puts the bad digest back |
 | Hot-patch digests outside Git | Breaks the CI and GitOps contract |
 
 Procedure: [promotion-rollback](../runbooks/promotion-rollback.md).
@@ -45,8 +45,8 @@ Procedure: [promotion-rollback](../runbooks/promotion-rollback.md).
 | CI | Mirror → Trivy CRITICAL → cosign verify |
 | Admission | Kyverno — [kyverno runbook](../runbooks/kyverno.md) |
 | Edge | HTTPS / DNS — [ingress runbook](../runbooks/ingress.md) |
-| Digest check | Compare overlay digests to running pods before calling prod done |
+| Digest check | Compare overlay digests to running pods before calling production done |
 
 ## Teardown pointer
 
-When you finish a paid reference run, use [setup topic 13](setup/13-teardown.md) and the [teardown runbook](../runbooks/teardown.md). ACR is destroyed on teardown—rebuild must re-mirror.
+When you finish a paid reference run, use [setup topic 13](setup/13-teardown.md) and the [teardown runbook](../runbooks/teardown.md). ACR is destroyed on teardown, so a rebuild must re-mirror.

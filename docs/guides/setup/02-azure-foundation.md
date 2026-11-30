@@ -10,11 +10,11 @@ Related ADRs: [0001 — Azure cloud provider](../../adr/0001-azure-cloud-provide
 
 ## Topic goal
 
-Create the platform resource group in `germanywestcentral` with VNet `10.0.0.0/16`, AKS subnet `10.0.0.0/20`, NSG, and DNS zone `biroltilki.art`. Delegate registrar NS records to Azure so Topic 06 DNS-01 works.
+Create the platform resource group in `germanywestcentral` with VNet `10.0.0.0/16`, AKS subnet `10.0.0.0/20`, NSG, and DNS zone `biroltilki.art`, then delegate registrar NS records to Azure so Topic 06 can complete DNS-01 challenges.
 
 ## Why this topic is required
 
-Topic 03 needs the subnet and resource group; Topic 06 needs the DNS zone. This apply stays small (no Log Analytics per ADR-0012).
+Topic 03 depends on the subnet and resource group, while Topic 06 depends on the DNS zone. This apply stays deliberately small and omits Log Analytics per ADR-0012.
 
 ---
 
@@ -294,7 +294,7 @@ Point `biroltilki.art` (or relevant zone) to Azure DNS name servers.
 
 ### Why this step is required
 
-Without delegation, public NS lookups miss Azure and cert-manager DNS-01 fails in Topic 06.
+Without delegation, public NS lookups never reach Azure, and cert-manager DNS-01 challenges fail in Topic 06.
 
 ### Commands
 
@@ -347,7 +347,7 @@ Confirm the public internet resolves `biroltilki.art` to Azure DNS.
 
 ### Why this step is required
 
-Early validation avoids debugging TLS failures days later.
+Validating delegation early avoids debugging TLS failures days later in Topic 06 or Topic 10.
 
 ### Commands
 
@@ -434,7 +434,7 @@ Success criteria:
 
 Update [Setup Index](README.md) Topic 02 to ✅ when complete.
 
-**Do not start Topic 03** until NS delegation is confirmed, or you accept TLS delays and note the expected wait.
+**Do not start Topic 03** until NS delegation is confirmed unless you accept TLS delays and document the expected propagation wait.
 
 ---
 

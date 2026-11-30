@@ -5,22 +5,22 @@ Authority: This directory is the **single source of truth** for bootstrap. If RE
 
 [Architecture](../../architecture.md) · [Security](../../security.md) · [Getting started](../getting-started.md) · [Implementation plan](../implementation-plan.md)
 
-> **Status:** Setup Topics **00–13** completed once; Azure resources from that run were destroyed.
+> **Status:** Setup Topics **00–13** were completed once; Azure resources from that run were destroyed.
 > No live AKS, ACR, Key Vault, or Terraform-managed platform remains.
 > Follow **00 → 13** in order unless you abort early (still run Topic 13 teardown).
-> A complete Git repo does not mean a cluster exists.
+> A complete Git repository does not mean a cluster exists.
 
 ---
 
 ## Overview
 
-Bootstrap of an Azure DevSecOps platform for Online Boutique **v0.10.5** on one AKS cluster in `germanywestcentral`:
+This sequence bootstraps an Azure DevSecOps platform for Online Boutique **v0.10.5** on one AKS cluster in `germanywestcentral`:
 
 1. Remote Terraform state and Azure foundation (VNet, DNS, AKS, ACR, Key Vault)
-2. ADO OIDC federation (no long-lived CI secrets)
+2. Azure DevOps OIDC federation (no long-lived CI secrets)
 3. GitOps platform (Argo CD, ingress, TLS, CSI, Kyverno, monitoring)
 4. Secure supply chain (mirror → Trivy → cosign → Kyverno verify)
-5. Boutique across dev / stage / prod namespaces
+5. Boutique across the `dev` / `stage` / `prod` namespaces
 6. Observability, promotion gates, and teardown
 
 ### Estimated time and cost

@@ -17,4 +17,4 @@
 
 ## Format
 
-Each ADR: Context → Decision → Consequences.
+Each ADR follows Context → Decision → Consequences.

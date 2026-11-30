@@ -12,37 +12,37 @@
 
 ## What this is
 
-This repo is a **DevSecOps** reference implementation for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on Azure AKS: signed digests, admission policy, and GitOps promotion on one cluster.
+This repository is a **DevSecOps** reference for [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on Azure AKS. It shows how signed image digests, admission policy, and GitOps promotion work together on a single cluster.
 
-It includes Terraform, Argo CD, Kustomize overlays, Kyverno, Key Vault CSI, monitoring, and Azure DevOps pipelines. Platform engineering is the delivery vehicle; **security controls on the path to the cluster** are the point of the reference.
+The stack includes Terraform, Argo CD, Kustomize overlays, Kyverno, Key Vault with the Secrets Store CSI driver, monitoring, and Azure DevOps pipelines. Platform engineering is how the system is delivered; **security controls on the path into the cluster** are what the reference is meant to demonstrate.
 
-Images are pinned by **digest** (a fixed content hash), not by floating tags like `:latest`. ADO mirrors Boutique into ACR, scans, cosign-signs digests, and updates GitOps overlays. **Argo CD** applies what is in Git. Pipelines do not call `kubectl` or `argocd sync`.
+Images are pinned by **digest** (a fixed content hash) rather than floating tags such as `:latest`. Azure DevOps mirrors Boutique into ACR, scans and cosign-signs those digests, then updates the GitOps overlays. **Argo CD** applies whatever is recorded in Git. Pipelines do not call `kubectl` or `argocd sync`.
 
 Hard rule: **unsigned or floating tags should not reach the cluster.**
 
-This is a **closed reference architecture**: Setup Topics **00–13** ran end to end, then paid Azure resources were deleted. There is no live AKS, ACR, or Key Vault from that run.
+This is a **closed reference architecture**. Setup Topics **00–13** were completed end to end, after which the paid Azure resources were deleted. There is no live AKS, ACR, or Key Vault left from that run.
 
 ## Problem it solves
 
-Unsigned images, `:latest`, and long-lived CI secrets make “what is running?” hard to trust. If CI also deploys with `kubectl`, you get two sources of truth: the pipeline and Git.
+Unsigned images, `:latest` tags, and long-lived CI secrets make it hard to trust what is actually running. If CI also deploys with `kubectl`, you end up with two sources of truth: the pipeline and Git.
 
-This project keeps **one** source of truth: Git. CI mirrors, scans, and signs images, then commits digests. Kyverno enforces ACR allowlist, denies `:latest`, and verifies signatures on Boutique workloads. Argo CD syncs the cluster from Git. Prod promotion needs an ADO environment approval plus a manual Argo sync.
+This project keeps **one** source of truth: Git. CI mirrors, scans, and signs images, then commits digests. Kyverno allows only the ACR, denies `:latest`, and verifies signatures on Boutique workloads. Argo CD syncs the cluster from Git. Production promotion requires an Azure DevOps environment approval and a manual Argo sync.
 
 ## Security controls at a glance
 
-Lived Topics **00–13** path (verify in files; details: [security](docs/security.md)):
+Lived Topics **00–13** path (verify in the linked files; details: [security](docs/security.md)):
 
 | Control | What it does |
 |---------|----------------|
 | ADO **OIDC** | No long-lived Azure secrets in the pipeline ([Topic 04](docs/guides/setup/04-ado-oidc.md)) |
 | Mirror → **Trivy** → **cosign** | Scan CRITICAL, sign by digest ([Topic 09](docs/guides/setup/09-ci-pipeline.md) · [ADR-0005](docs/adr/0005-cosign-key-based-signing.md)) |
 | Kyverno **Enforce** (Boutique) | ACR allowlist, deny `:latest`, verify signatures, PSS (Pod Security Standards) baseline ([Topic 08](docs/guides/setup/08-admission-policies.md)) |
-| Key Vault + CSI | Secrets out of Git ([Topic 07](docs/guides/setup/07-secrets-csi.md)) |
-| Prod gate | ADO environment approval + manual Argo sync ([ADR-0008](docs/adr/0008-ado-prod-approval-gate.md)) |
+| Key Vault + CSI | Secrets stay out of Git ([Topic 07](docs/guides/setup/07-secrets-csi.md)) |
+| Prod gate | ADO environment approval plus manual Argo sync ([ADR-0008](docs/adr/0008-ado-prod-approval-gate.md)) |
 
 ## Architecture at a glance
 
-One AKS cluster in `germanywestcentral`. Three namespaces: `boutique-dev`, `boutique-stage`, and `boutique-prod`. Public HTTPS uses NGINX Ingress and cert-manager (Let's Encrypt DNS-01). Secrets use Key Vault + CSI + Workload Identity.
+One AKS cluster in `germanywestcentral` hosts three namespaces: `boutique-dev`, `boutique-stage`, and `boutique-prod`. Public HTTPS uses NGINX Ingress with cert-manager (Let's Encrypt DNS-01). Secrets use Key Vault, the Secrets Store CSI driver, and Workload Identity.
 
 ```mermaid
 flowchart LR
@@ -55,15 +55,15 @@ flowchart LR
   Users((Users)) -->|HTTPS NGINX + cert-manager| Dev & Stage & Prod
 ```
 
-Promotion: same signed digest `dev → stage → prod`. Stage and prod need a manual Argo sync; prod also needs an ADO environment approval.
+Promotion moves the same signed digest from `dev → stage → prod`. Stage and prod need a manual Argo sync; prod also needs an Azure DevOps environment approval.
 
 More detail: [architecture](docs/architecture.md). Main supply-chain decision: [ADR-0005](docs/adr/0005-cosign-key-based-signing.md).
 
 ## Proof
 
-Screenshots from the reference run. The stack was deleted after that—these are history, not a live demo. More images: `assets/images/setup/`.
+These screenshots come from the reference run. The stack was deleted afterward, so they are historical evidence rather than a live demo. More images live under `assets/images/setup/`.
 
-**Supply chain** — ADO pipeline green (mirror → Trivy → cosign):
+**Supply chain** — Azure DevOps pipeline green (mirror → Trivy → cosign):
 
 ![ADO supply-chain pipeline success](assets/images/setup/09-ado-pipeline-supply-chain-success.png)
 
@@ -71,7 +71,7 @@ Screenshots from the reference run. The stack was deleted after that—these are
 
 ![Argo CD applications healthy](assets/images/setup/05-argocd-applications-healthy.png)
 
-**Storefront** — `https://dev-boutique.biroltilki.art` over HTTPS (when live):
+**Storefront** — `https://dev-boutique.biroltilki.art` over HTTPS (when the reference was live):
 
 ![Boutique dev homepage](assets/images/setup/10-dev-boutique-homepage.png)
 
@@ -85,13 +85,13 @@ Screenshots from the reference run. The stack was deleted after that—these are
 | Edge | NGINX Ingress · cert-manager · Let's Encrypt DNS-01 |
 | Monitoring | Prometheus · Loki · Grafana · Alertmanager |
 
-Security notes: [security](docs/security.md). Day-2 ops and runbooks: [operations](docs/operations.md).
+Security notes: [security](docs/security.md). Day-2 operations and runbooks: [operations](docs/operations.md).
 
 ## Repo map
 
 ![Boutique AKS DevSecOps — Repository Map and Navigation](assets/images/aks-devsecops-repository-map.jpg)
 
-Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (ADO supply chain).
+Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (Azure DevOps supply chain).
 
 ## Where to start
 
@@ -101,9 +101,9 @@ Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Ar
 | Review design and controls | [architecture](docs/architecture.md) · [security](docs/security.md) · [deployment](docs/guides/deployment.md) · [ADRs](docs/adr/) |
 | Rebuild or operate | [getting-started](docs/guides/getting-started.md) · [setup 00–13](docs/guides/setup/README.md) · [runbooks](docs/runbooks/) |
 
-Skim = what and why. Design review = decisions and limits. Rebuild = ordered setup.
+Skim covers what and why. Design review covers decisions and limits. Rebuild follows the ordered setup topics.
 
-Phase story (optional): [implementation plan](docs/guides/implementation-plan.md).
+Optional phase story: [implementation plan](docs/guides/implementation-plan.md).
 
 ## Documentation map
 
@@ -120,9 +120,9 @@ Phase story (optional): [implementation plan](docs/guides/implementation-plan.md
 
 ## Scope and limits
 
-This is a single Azure subscription and single region reference—not multi-cluster high availability, and not a service that stays online. Prod shares the same cluster as `dev` and `stage` (namespaces only).
+This is a single Azure subscription and single region reference. It is not multi-cluster high availability, and it is not a service that stays online. Production shares the same cluster as `dev` and `stage` (namespaces only).
 
-While active, cost was roughly €150–250/month. Teardown destroys ACR ([ADR-0010](docs/adr/0010-destroy-acr-on-teardown.md)), so a rebuild must re-mirror.
+While the reference was active, cost was roughly €150–250 per month. Teardown destroys ACR ([ADR-0010](docs/adr/0010-destroy-acr-on-teardown.md)), so a rebuild must re-mirror images.
 
 To build again, follow [setup 00–13](docs/guides/setup/README.md).
 

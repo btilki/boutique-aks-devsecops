@@ -10,11 +10,11 @@ Related docs: [architecture](../../architecture.md), [ADR-0012](../../adr/0012-l
 
 ## Topic goal
 
-`monitoring` runs Prometheus, Grafana, Alertmanager, Loki, and Promtail; Grafana at `https://grafana-boutique.biroltilki.art`; dashboards and PrometheusRules live; OTel Collector samples OTLP at 10%.
+Run Prometheus, Grafana, Alertmanager, Loki, and Promtail in the `monitoring` namespace, expose Grafana at `https://grafana-boutique.biroltilki.art`, install dashboards and PrometheusRules, and configure the OTel Collector to sample OTLP traffic at 10%.
 
 ## Why this topic is required
 
-You want metrics, logs, and alerts in place before Topic 12 promotion gates.
+Metrics, logs, and alerts should be in place before Topic 12 promotion gates rely on them.
 
 ---
 
@@ -176,7 +176,7 @@ kubectl get pods -n monitoring -w
 
 GUI: Argo CD → platform-root → Sync → verify child apps kube-prometheus-stack and otel-collector become Healthy.
 
-Large chart — first sync may take 5–15 minutes (CRDs + Prometheus operator).
+The chart is large, so the first sync may take 5–15 minutes while CRDs and the Prometheus operator come up.
 
 ### Expected output
 

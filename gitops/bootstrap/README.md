@@ -22,7 +22,7 @@ kubectl apply -f gitops/bootstrap/root-app.yaml
 
 Full steps: [docs/guides/setup/05-gitops-bootstrap.md](../../docs/guides/setup/05-gitops-bootstrap.md)
 
-**Timing:** SETUP_REQUIRED — Phase 5.
+**Timing:** Required — Topic 05.
 
 ## Docs
 

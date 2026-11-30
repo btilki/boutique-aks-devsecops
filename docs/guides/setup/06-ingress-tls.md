@@ -4,17 +4,17 @@ Audience: Implementer
 Estimated time: 120 minutes (certificate issuance may add 5–15 min)
 Prerequisites: [05-gitops-bootstrap.md](05-gitops-bootstrap.md) ✅ complete · [02-azure-foundation.md](02-azure-foundation.md) DNS delegated
 Creates: NGINX Ingress, cert-manager, Let's Encrypt ClusterIssuer (DNS-01), Argo CD HTTPS ingress
-Related ADRs: — (implements [06-network-design.md](../../architecture.md))
+Related ADRs: — (implements edge/TLS path in [architecture](../../architecture.md))
 
 ---
 
 ## Topic goal
 
-Put a public Azure load balancer in front of NGINX Ingress, issue certs with cert-manager and Let's Encrypt DNS-01 on Azure DNS, and serve Argo CD at `https://argocd-boutique.biroltilki.art` with valid TLS.
+Front NGINX Ingress with a public Azure load balancer, issue certificates through cert-manager and Let's Encrypt DNS-01 on Azure DNS, and serve Argo CD at `https://argocd-boutique.biroltilki.art` with valid TLS.
 
 ## Why this topic is required
 
-Platform and Boutique hostnames share one ingress IP. DNS-01 avoids HTTP-01 and works without opening HTTP from the internet. **cert-manager, Azure DNS, and platform workload identity** is the fixed pattern for this project.
+Platform and Boutique hostnames share one ingress IP. DNS-01 avoids HTTP-01 and works without exposing plain HTTP to the internet. **cert-manager, Azure DNS, and platform workload identity** form the fixed pattern for this project.
 
 ---
 
@@ -330,7 +330,7 @@ HTTP/2 200
 - [ ] Certificate issued by Let's Encrypt (no browser warning)
 - [ ] Argo CD login page loads
 
-Stop using port-forward for daily access (optional for break-glass).
+You can stop using port-forward for daily access and reserve it for break-glass scenarios.
 
 ---
 

@@ -5,7 +5,7 @@ Setup: Topic [05](../guides/setup/05-gitops-bootstrap.md)
 
 ## Purpose
 
-Get Git and the cluster back in sync. Keep Git as the source of truth.
+Get Git and the cluster back in sync while keeping Git as the source of truth.
 
 ## Hard rules
 

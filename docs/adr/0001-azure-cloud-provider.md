@@ -14,5 +14,5 @@ Use **Microsoft Azure only** for all infrastructure and platform services.
 
 ## Consequences
 
-- **Positive:** Native Workload Identity, Key Vault CSI, and ADO federation.
-- **Negative:** No multi-cloud portability without significant rework.
+- **Positive:** Native Workload Identity, Key Vault CSI, and Azure DevOps federation stay aligned with one cloud.
+- **Negative:** Multi-cloud portability would require significant rework.

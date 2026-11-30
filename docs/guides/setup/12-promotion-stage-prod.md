@@ -10,11 +10,11 @@ Related ADRs: [0008](../../adr/0008-ado-prod-approval-gate.md), [0002](../../adr
 
 ## Topic goal
 
-Promote the dev-validated digest to `boutique-stage` and `boutique-prod` via GitOps (manual Argo sync; ADO approval before prod Git). Hostnames: `https://stage-boutique.biroltilki.art`, `https://boutique.biroltilki.art`.
+Promote the dev-validated digest to `boutique-stage` and `boutique-prod` through GitOps (manual Argo sync, with ADO approval before prod Git changes). Public hostnames are `https://stage-boutique.biroltilki.art` and `https://boutique.biroltilki.art`.
 
 ## Why this topic is required
 
-Shows digest-only promotion with human gates on one cluster, not dev-only deploy.
+This topic demonstrates digest-only promotion with human gates on one cluster, not a dev-only deploy path.
 
 ---
 
@@ -145,7 +145,7 @@ Update stage overlay with same signed digests as dev; deploy via manual Argo syn
 
 ### Why this step is required
 
-Stage is the pre-prod validation environment — prod must not receive untested digests.
+Stage is the pre-prod validation environment, and prod must not receive digests you have not already exercised in stage.
 
 ### Option A — Manual Git (first promotion)
 

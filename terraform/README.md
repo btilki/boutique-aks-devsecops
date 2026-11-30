@@ -6,15 +6,15 @@ Azure infrastructure as code: remote state bootstrap, environment root for the s
 
 ## Contents
 
-- `bootstrap/` — one-time remote state storage (Phase 1)
-- `environments/dev/` — platform root module: VNet, AKS, ACR, Key Vault, DNS (Phases 2–4)
+- `bootstrap/` — one-time remote state storage (Topic 01)
+- `environments/dev/` — platform root module: VNet, AKS, ACR, Key Vault, DNS (Topics 02–04)
 - `modules/` — composable Terraform modules
 
 ## Prerequisites
 
 - Azure CLI logged in with subscription access
 - Terraform >= 1.6
-- Phase 0 complete (repo + tools from Topic 00)
+- Topic 00 complete (repo + tools)
 
 ## Usage
 
@@ -34,11 +34,10 @@ Leaf modules pin `azurerm ~> 3.100` in `versions.tf`. Do not commit `.terraform.
 ## Related documentation
 
 - [architecture](../docs/architecture.md)
-- [docs/architecture.md)
 
 ## Timing
 
-SETUP_REQUIRED — modules and env root populated Phases 1–4.
+Required across Topics 01–04 (bootstrap, then modules and environment root).
 
 ## Docs
 

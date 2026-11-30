@@ -1,12 +1,12 @@
 # Getting started
 
-Short path to **rebuild** this DevSecOps platform. The last run was **torn down**—you create Azure resources again. System map: [architecture](../architecture.md). Controls: [security](../security.md).
+This page is the short path to **rebuild** the DevSecOps platform. The last run was **torn down**, so you create Azure resources again. For the system map, see [architecture](../architecture.md). For controls, see [security](../security.md).
 
-**Full steps:** follow [`docs/guides/setup/`](setup/README.md) topics **00 → 13**. That is the path used for the closed reference. This page is only the overview; setup has the CLI details.
+**Full steps:** follow [`docs/guides/setup/`](setup/README.md) topics **00 → 13**. That sequence is what the closed reference used. This page is only the overview; the setup topics hold the CLI detail.
 
-Security spine on the rebuild path: Topics **04** (OIDC), **07** (CSI), **08** (Kyverno), **09** (mirror → Trivy → cosign), **12** (promote + ADO prod approval).
+Security spine on the rebuild path: Topics **04** (OIDC), **07** (CSI), **08** (Kyverno), **09** (mirror → Trivy → cosign), and **12** (promote + ADO prod approval).
 
-Optional: why the work was ordered that way — [implementation plan](implementation-plan.md) (phase map only; not a rebuild guide).
+If you want the historical ordering story, see the [implementation plan](implementation-plan.md). It is a phase map only, not a rebuild guide.
 
 ## Prerequisites
 

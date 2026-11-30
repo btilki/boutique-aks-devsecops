@@ -10,11 +10,11 @@ Related ADRs: [0002](../../adr/0002-single-cluster-multi-namespace.md), [0009](.
 
 ## Topic goal
 
-Boutique v0.10.5 in `boutique-dev` via Argo CD auto-sync, signed ACR digests, HTTPS at `https://dev-boutique.biroltilki.art`, and a passing dev smoke test.
+Deploy Boutique v0.10.5 to `boutique-dev` through Argo CD auto-sync, using signed ACR digests and HTTPS at `https://dev-boutique.biroltilki.art`, then confirm the dev smoke test passes.
 
 ## Why this topic is required
 
-First full path: signed images, Kyverno, ingress/TLS, and GitOps before stage/prod (Topic 12).
+This is the first full path that combines signed images, Kyverno, ingress/TLS, and GitOps before you promote to stage and prod in Topic 12.
 
 ---
 
@@ -177,7 +177,7 @@ Deploy Boutique dev via GitOps (`apps-root` → `boutique-dev`).
 
 ### Why this step is required
 
-Use GitOps here; manual `kubectl apply` bypasses the promotion flow in Topic 12.
+Deploy through GitOps here because manual `kubectl apply` bypasses the promotion flow you will use in Topic 12.
 
 ### Commands
 

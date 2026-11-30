@@ -16,7 +16,7 @@ Declarative Kubernetes state managed by Argo CD: platform services and Online Bo
 ## Prerequisites
 
 - AKS cluster reachable
-- Argo CD installed (Phase 5)
+- Argo CD installed (Topic 05)
 - GitHub repository pushed (Topic 00 Step 4); `repoURL` placeholders patched (Topic 05 Step 5.6)
 
 ## Usage
@@ -25,11 +25,11 @@ Declarative Kubernetes state managed by Argo CD: platform services and Online Bo
 
 ## Related documentation
 
-- [docs/architecture.md)
+- [docs/architecture.md](../docs/architecture.md)
 
 ## Timing
 
-SETUP_REQUIRED (`bootstrap/`, `projects/`) Phase 5; platform/apps per later phases.
+Required for Topic 05 (`bootstrap/`, `projects/`); platform and app workloads follow in later topics.
 
 ## Docs
 

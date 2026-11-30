@@ -6,13 +6,13 @@ Accepted
 
 ## Context
 
-Budget and solo-builder constraints require minimal Azure spend while demonstrating dev/stage/prod promotion.
+Budget and solo-builder constraints require minimal Azure spend while still demonstrating promotion across `dev`, `stage`, and `prod`.
 
 ## Decision
 
-Run **one AKS cluster** in `germanywestcentral` with namespaces `boutique-dev`, `boutique-stage`, `boutique-prod`.
+Run **one AKS cluster** in `germanywestcentral` with namespaces `boutique-dev`, `boutique-stage`, and `boutique-prod`.
 
 ## Consequences
 
-- **Positive:** Lowest cost; simpler operations.
-- **Negative:** Shared blast radius; not production HA isolation.
+- **Positive:** Lowest cost and simpler day-to-day operations.
+- **Negative:** Shared blast radius; this is not production HA isolation.

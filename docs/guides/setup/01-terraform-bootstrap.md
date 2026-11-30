@@ -4,17 +4,17 @@ Audience: Implementer
 Estimated time: 60 minutes
 Prerequisites: [00-prerequisites.md](00-prerequisites.md) ✅ complete
 Creates: Azure resource group + storage account + blob container for remote Terraform state; `terraform/environments/dev/` remote backend configuration
-Related ADRs: — (foundation for [FR-01](../../architecture.md))
+Related ADRs: — (foundation; see [architecture](../../architecture.md))
 
 ---
 
 ## Topic goal
 
-Create an Azure remote state backend (resource group, storage account, private container) and point `terraform/environments/dev/` at it. Bootstrap keeps local state; only the platform stack uses the blob.
+Create an Azure remote state backend (resource group, storage account, and private container), then point `terraform/environments/dev/` at it. Bootstrap itself keeps local state; only the platform stack stores state in the blob.
 
 ## Why this topic is required
 
-Topic 02 and later need versioned blob state before any AKS or network apply.
+Topics 02 and later need versioned blob state in place before you apply AKS, networking, or other platform resources.
 
 ---
 
@@ -40,7 +40,7 @@ See what bootstrap creates and confirm names before `apply`.
 
 ### Why this step is required
 
-Storage account names are global. A clash or wrong name in `backend.tf` breaks bootstrap and dev `init`.
+Storage account names are globally unique, so a clash or a wrong name in `backend.tf` breaks both bootstrap and dev `init`.
 
 ### Commands
 
@@ -407,7 +407,7 @@ Confirm `environments/dev/` reaches the remote backend (no platform apply yet).
 
 ### Why this step is required
 
-Validates backend wiring before Topic 02 adds `main.tf` and modules.
+This validates backend wiring before Topic 02 adds `main.tf` and platform modules.
 
 ### Commands
 
@@ -503,4 +503,4 @@ Update [Setup Index](README.md) Topic 01 status to ✅ when complete.
 
 ➡️ Continue to **[02-azure-foundation.md](02-azure-foundation.md)** (Topic 02) after you confirm Topic 01 validation.
 
-**Do not run** `terraform apply` in `environments/dev/` until Topic 02 guide and files are ready.
+**Do not run** `terraform apply` in `environments/dev/` until the Topic 02 guide and its Terraform files are in place.

@@ -32,7 +32,7 @@ All custom alerts live under `extras/alerts/` and are applied by Argo app **`mon
 
 ## Usage
 
-[docs/guides/setup/11-observability.md](../../../docs/guides/setup/11-observability.md) · [docs/operations.md)
+[docs/guides/setup/11-observability.md](../../../docs/guides/setup/11-observability.md) · [docs/operations.md](../../../docs/operations.md)
 
 ## Docs
 

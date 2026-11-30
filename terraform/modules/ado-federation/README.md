@@ -6,7 +6,7 @@ Entra app registration and federated credential for ADO OIDC.
 
 ## Inputs
 
-Documented in `variables.tf` (Phase 2–4). See `terraform.tfvars.example` in environment root.
+Documented in `variables.tf` (Topics 02–04). See `terraform.tfvars.example` in environment root.
 
 ## Outputs
 
@@ -37,7 +37,7 @@ Full steps: [docs/guides/setup/04-ado-oidc.md](../../../docs/guides/setup/04-ado
 
 ## Timing
 
-SETUP_REQUIRED — populated in Phases 2–4.
+Required — populated in Topics 02–04.
 
 ## Docs
 
