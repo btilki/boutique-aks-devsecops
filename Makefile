@@ -83,7 +83,7 @@ docs-check:
 	@test -f docs/runbooks/promotion-rollback.md
 	@test -f docs/runbooks/teardown.md
 	@echo "==> proof assets"
-	@test -f assets/images/aks-devsecops-repository-map.jpg
+	@test -f assets/images/aks-devsecops-repository-map.png
 	@test -f assets/images/setup/05-argocd-applications-healthy.png
 	@test -f assets/images/setup/09-ado-pipeline-supply-chain-success.png
 	@test -f assets/images/setup/10-dev-boutique-homepage.png

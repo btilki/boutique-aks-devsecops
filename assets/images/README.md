@@ -4,7 +4,7 @@ Architecture diagram (README hub):
 
 | File | What it shows |
 |------|---------------|
-| [aks-devsecops-repository-map.jpg](aks-devsecops-repository-map.jpg) | Repository map and navigation |
+| [aks-devsecops-repository-map.png](aks-devsecops-repository-map.png) | Repository map and navigation |
 
 Setup guide screenshots live under **`setup/`** using the naming pattern
 `NN-<short-description>.png` (topic number + subject).

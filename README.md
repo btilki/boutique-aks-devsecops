@@ -36,7 +36,7 @@ Pillars and guides: [architecture](docs/architecture.md) · [security](docs/secu
 
 ## Repo map
 
-![Boutique AKS DevSecOps — Repository Map and Navigation](assets/images/aks-devsecops-repository-map.jpg)
+![Boutique AKS DevSecOps — Repository Map and Navigation](assets/images/aks-devsecops-repository-map.png)
 
 Folders by job: `terraform/` (Azure foundation), `gitops/` (desired state for Argo CD), `policies/` (Kyverno admission), `pipelines/` (Azure DevOps supply chain).
 
