@@ -42,5 +42,5 @@ build/
 kubeconfig
 kubeconfig.*
 
-# Local ZAP DAST output (Topic 20)
+# Local ZAP DAST output
 .zap-out/
